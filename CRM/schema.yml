@@ -6,6 +6,29 @@ paths:
   /api/activities/:
     get:
       operationId: activities_list
+      description: |-
+        Управління активностями (дзвінки, зустрічі, завдання тощо).
+
+        **Доступ:**
+        - Admin — всі активності
+        - Manager — активності своєї команди
+        - Sales Rep — тільки свої активності
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `completed_at` — фільтр за датою завершення
+        - `due_date` — фільтр за датою дедлайну
+        - `assigned_to` — фільтр за відповідальним
+        - `display_archived=true` — включити архівовані активності (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<title>` або `?search=<activity_type>`
+
+        **Сортування:** `?ordering=title`, `?ordering=-due_date`, `?ordering=created_at`, `?ordering=completed_at`
+
+        **Створення:**
+        - `contact` встановлюється автоматично з deal
+        - `assigned_to` — Admin і Manager можуть вказати явно, Sales Rep не може
+        - Manager може призначити активність тільки для членів своєї команди
       parameters:
       - name: ordering
         required: false
@@ -34,6 +57,29 @@ paths:
           description: ''
     post:
       operationId: activities_create
+      description: |-
+        Управління активностями (дзвінки, зустрічі, завдання тощо).
+
+        **Доступ:**
+        - Admin — всі активності
+        - Manager — активності своєї команди
+        - Sales Rep — тільки свої активності
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `completed_at` — фільтр за датою завершення
+        - `due_date` — фільтр за датою дедлайну
+        - `assigned_to` — фільтр за відповідальним
+        - `display_archived=true` — включити архівовані активності (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<title>` або `?search=<activity_type>`
+
+        **Сортування:** `?ordering=title`, `?ordering=-due_date`, `?ordering=created_at`, `?ordering=completed_at`
+
+        **Створення:**
+        - `contact` встановлюється автоматично з deal
+        - `assigned_to` — Admin і Manager можуть вказати явно, Sales Rep не може
+        - Manager може призначити активність тільки для членів своєї команди
       tags:
       - activities
       requestBody:
@@ -60,6 +106,29 @@ paths:
   /api/activities/{id}/:
     get:
       operationId: activities_retrieve
+      description: |-
+        Управління активностями (дзвінки, зустрічі, завдання тощо).
+
+        **Доступ:**
+        - Admin — всі активності
+        - Manager — активності своєї команди
+        - Sales Rep — тільки свої активності
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `completed_at` — фільтр за датою завершення
+        - `due_date` — фільтр за датою дедлайну
+        - `assigned_to` — фільтр за відповідальним
+        - `display_archived=true` — включити архівовані активності (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<title>` або `?search=<activity_type>`
+
+        **Сортування:** `?ordering=title`, `?ordering=-due_date`, `?ordering=created_at`, `?ordering=completed_at`
+
+        **Створення:**
+        - `contact` встановлюється автоматично з deal
+        - `assigned_to` — Admin і Manager можуть вказати явно, Sales Rep не може
+        - Manager може призначити активність тільки для членів своєї команди
       parameters:
       - in: path
         name: id
@@ -79,6 +148,29 @@ paths:
           description: ''
     put:
       operationId: activities_update
+      description: |-
+        Управління активностями (дзвінки, зустрічі, завдання тощо).
+
+        **Доступ:**
+        - Admin — всі активності
+        - Manager — активності своєї команди
+        - Sales Rep — тільки свої активності
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `completed_at` — фільтр за датою завершення
+        - `due_date` — фільтр за датою дедлайну
+        - `assigned_to` — фільтр за відповідальним
+        - `display_archived=true` — включити архівовані активності (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<title>` або `?search=<activity_type>`
+
+        **Сортування:** `?ordering=title`, `?ordering=-due_date`, `?ordering=created_at`, `?ordering=completed_at`
+
+        **Створення:**
+        - `contact` встановлюється автоматично з deal
+        - `assigned_to` — Admin і Manager можуть вказати явно, Sales Rep не може
+        - Manager може призначити активність тільки для членів своєї команди
       parameters:
       - in: path
         name: id
@@ -110,6 +202,29 @@ paths:
           description: ''
     patch:
       operationId: activities_partial_update
+      description: |-
+        Управління активностями (дзвінки, зустрічі, завдання тощо).
+
+        **Доступ:**
+        - Admin — всі активності
+        - Manager — активності своєї команди
+        - Sales Rep — тільки свої активності
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `completed_at` — фільтр за датою завершення
+        - `due_date` — фільтр за датою дедлайну
+        - `assigned_to` — фільтр за відповідальним
+        - `display_archived=true` — включити архівовані активності (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<title>` або `?search=<activity_type>`
+
+        **Сортування:** `?ordering=title`, `?ordering=-due_date`, `?ordering=created_at`, `?ordering=completed_at`
+
+        **Створення:**
+        - `contact` встановлюється автоматично з deal
+        - `assigned_to` — Admin і Manager можуть вказати явно, Sales Rep не може
+        - Manager може призначити активність тільки для членів своєї команди
       parameters:
       - in: path
         name: id
@@ -140,6 +255,29 @@ paths:
           description: ''
     delete:
       operationId: activities_destroy
+      description: |-
+        Управління активностями (дзвінки, зустрічі, завдання тощо).
+
+        **Доступ:**
+        - Admin — всі активності
+        - Manager — активності своєї команди
+        - Sales Rep — тільки свої активності
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `completed_at` — фільтр за датою завершення
+        - `due_date` — фільтр за датою дедлайну
+        - `assigned_to` — фільтр за відповідальним
+        - `display_archived=true` — включити архівовані активності (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<title>` або `?search=<activity_type>`
+
+        **Сортування:** `?ordering=title`, `?ordering=-due_date`, `?ordering=created_at`, `?ordering=completed_at`
+
+        **Створення:**
+        - `contact` встановлюється автоматично з deal
+        - `assigned_to` — Admin і Manager можуть вказати явно, Sales Rep не може
+        - Manager може призначити активність тільки для членів своєї команди
       parameters:
       - in: path
         name: id
@@ -156,6 +294,7 @@ paths:
   /api/activities/{id}/activity-log/:
     get:
       operationId: activities_activity_log_retrieve
+      description: Повертає історію змін активності у зворотному хронологічному порядку.
       parameters:
       - in: path
         name: id
@@ -176,6 +315,11 @@ paths:
   /api/activities/{id}/mark-as-completed/:
     post:
       operationId: activities_mark_as_completed_create
+      description: |-
+        Позначає активність як завершену.
+
+        Встановлює `completed_at` на поточний час.
+        Якщо активність вже завершена — повертає 204 без змін.
       parameters:
       - in: path
         name: id
@@ -208,6 +352,29 @@ paths:
   /api/activity-scripts/:
     get:
       operationId: activity_scripts_list
+      description: |-
+        Управління скриптами активностей.
+
+        **Доступ:**
+        - Перегляд (list, retrieve) — всі ролі
+        - Створення — всі ролі
+        - Оновлення та видалення:
+            - Sales Rep — тільки свої скрипти
+            - Manager — скрипти членів своєї команди
+            - Admin — всі скрипти
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `stage` — фільтр за етапом pipeline
+        - `product` — фільтр за продуктом
+
+        **Пошук:** `?search=<title>`, `?search=<activity_type>`, `?search=<stage>`, `?search=<product>`
+
+        **Сортування:** `?ordering=title`, `?ordering=activity_type`, `?ordering=stage`, `?ordering=product`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - `attachment` — необов'язковий PDF файл
       parameters:
       - name: ordering
         required: false
@@ -236,6 +403,29 @@ paths:
           description: ''
     post:
       operationId: activity_scripts_create
+      description: |-
+        Управління скриптами активностей.
+
+        **Доступ:**
+        - Перегляд (list, retrieve) — всі ролі
+        - Створення — всі ролі
+        - Оновлення та видалення:
+            - Sales Rep — тільки свої скрипти
+            - Manager — скрипти членів своєї команди
+            - Admin — всі скрипти
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `stage` — фільтр за етапом pipeline
+        - `product` — фільтр за продуктом
+
+        **Пошук:** `?search=<title>`, `?search=<activity_type>`, `?search=<stage>`, `?search=<product>`
+
+        **Сортування:** `?ordering=title`, `?ordering=activity_type`, `?ordering=stage`, `?ordering=product`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - `attachment` — необов'язковий PDF файл
       tags:
       - activity-scripts
       requestBody:
@@ -259,6 +449,29 @@ paths:
   /api/activity-scripts/{id}/:
     get:
       operationId: activity_scripts_retrieve
+      description: |-
+        Управління скриптами активностей.
+
+        **Доступ:**
+        - Перегляд (list, retrieve) — всі ролі
+        - Створення — всі ролі
+        - Оновлення та видалення:
+            - Sales Rep — тільки свої скрипти
+            - Manager — скрипти членів своєї команди
+            - Admin — всі скрипти
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `stage` — фільтр за етапом pipeline
+        - `product` — фільтр за продуктом
+
+        **Пошук:** `?search=<title>`, `?search=<activity_type>`, `?search=<stage>`, `?search=<product>`
+
+        **Сортування:** `?ordering=title`, `?ordering=activity_type`, `?ordering=stage`, `?ordering=product`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - `attachment` — необов'язковий PDF файл
       parameters:
       - in: path
         name: id
@@ -278,6 +491,29 @@ paths:
           description: ''
     put:
       operationId: activity_scripts_update
+      description: |-
+        Управління скриптами активностей.
+
+        **Доступ:**
+        - Перегляд (list, retrieve) — всі ролі
+        - Створення — всі ролі
+        - Оновлення та видалення:
+            - Sales Rep — тільки свої скрипти
+            - Manager — скрипти членів своєї команди
+            - Admin — всі скрипти
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `stage` — фільтр за етапом pipeline
+        - `product` — фільтр за продуктом
+
+        **Пошук:** `?search=<title>`, `?search=<activity_type>`, `?search=<stage>`, `?search=<product>`
+
+        **Сортування:** `?ordering=title`, `?ordering=activity_type`, `?ordering=stage`, `?ordering=product`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - `attachment` — необов'язковий PDF файл
       parameters:
       - in: path
         name: id
@@ -306,6 +542,29 @@ paths:
           description: ''
     patch:
       operationId: activity_scripts_partial_update
+      description: |-
+        Управління скриптами активностей.
+
+        **Доступ:**
+        - Перегляд (list, retrieve) — всі ролі
+        - Створення — всі ролі
+        - Оновлення та видалення:
+            - Sales Rep — тільки свої скрипти
+            - Manager — скрипти членів своєї команди
+            - Admin — всі скрипти
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `stage` — фільтр за етапом pipeline
+        - `product` — фільтр за продуктом
+
+        **Пошук:** `?search=<title>`, `?search=<activity_type>`, `?search=<stage>`, `?search=<product>`
+
+        **Сортування:** `?ordering=title`, `?ordering=activity_type`, `?ordering=stage`, `?ordering=product`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - `attachment` — необов'язковий PDF файл
       parameters:
       - in: path
         name: id
@@ -333,6 +592,29 @@ paths:
           description: ''
     delete:
       operationId: activity_scripts_destroy
+      description: |-
+        Управління скриптами активностей.
+
+        **Доступ:**
+        - Перегляд (list, retrieve) — всі ролі
+        - Створення — всі ролі
+        - Оновлення та видалення:
+            - Sales Rep — тільки свої скрипти
+            - Manager — скрипти членів своєї команди
+            - Admin — всі скрипти
+
+        **Фільтрація:**
+        - `activity_type` — фільтр за типом активності
+        - `stage` — фільтр за етапом pipeline
+        - `product` — фільтр за продуктом
+
+        **Пошук:** `?search=<title>`, `?search=<activity_type>`, `?search=<stage>`, `?search=<product>`
+
+        **Сортування:** `?ordering=title`, `?ordering=activity_type`, `?ordering=stage`, `?ordering=product`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - `attachment` — необов'язковий PDF файл
       parameters:
       - in: path
         name: id
@@ -469,6 +751,47 @@ paths:
   /api/archive/:
     get:
       operationId: archive_list
+      description: |-
+        Управління архівами.
+
+        **Доступні методи:** GET (list, retrieve), POST (create), DELETE
+
+        **Доступ:**
+        - Admin — всі архіви
+        - Manager — архіви що містять дані своєї команди
+        - Sales Rep — архіви що містять свої дані
+
+        **Примітка:** Manager і Sales Rep бачать тільки свої дані всередині архіву
+        (відфільтровані pipelines, deals, activities)
+
+        **Фільтрація:**
+        - `archiving_type` — фільтр за типом архівації
+        - `timestamp` — фільтр за датою архівації
+        - `archived_by` — фільтр за автором архівації
+
+        **Сортування:** `?ordering=archiving_type`, `?ordering=-timestamp`, `?ordering=archived_by`
+
+        **Створення:**
+        - `archived_by` встановлюється автоматично як поточний користувач
+            (якщо архівація автоматична, то `archived_by` встановлюється як None)
+        - Передаються списки id для архівації: `pipelines`, `deals`, `activities`
+        - Вже заархівовані об'єкти ігноруються
+        - При архівації pipeline автоматично архівуються всі його deals і activities
+        - Notification для архівованих activities видаляються
+        - При архівації deal автоматично архівуються всі його activities
+        - Після архівації надсилаються сповіщення всім причетним користувачам
+
+        **Видалення:**
+        - Manager не може видалити архів, що містить дані користувачів з іншої команди → 403
+        - Sales Rep не може видалити архів що містить дані інших користувачів → 403
+
+        **Розархівація** (`POST /api/archive/unarchive/`):
+        - Передаються списки id для розархівації: `pipelines`, `deals`, `activities`
+        - Вже розархівовані об'єкти ігноруються
+        - При розархівації pipeline автоматично розархівовуються пов'язані deals і activities
+        - При розархівації deal автоматично розархівовуються пов'язані activities
+        - Notification для розархівованих activities відновлюються
+        - Користувач може розархівувати тільки свої дані
       parameters:
       - name: ordering
         required: false
@@ -497,6 +820,47 @@ paths:
           description: ''
     post:
       operationId: archive_create
+      description: |-
+        Управління архівами.
+
+        **Доступні методи:** GET (list, retrieve), POST (create), DELETE
+
+        **Доступ:**
+        - Admin — всі архіви
+        - Manager — архіви що містять дані своєї команди
+        - Sales Rep — архіви що містять свої дані
+
+        **Примітка:** Manager і Sales Rep бачать тільки свої дані всередині архіву
+        (відфільтровані pipelines, deals, activities)
+
+        **Фільтрація:**
+        - `archiving_type` — фільтр за типом архівації
+        - `timestamp` — фільтр за датою архівації
+        - `archived_by` — фільтр за автором архівації
+
+        **Сортування:** `?ordering=archiving_type`, `?ordering=-timestamp`, `?ordering=archived_by`
+
+        **Створення:**
+        - `archived_by` встановлюється автоматично як поточний користувач
+            (якщо архівація автоматична, то `archived_by` встановлюється як None)
+        - Передаються списки id для архівації: `pipelines`, `deals`, `activities`
+        - Вже заархівовані об'єкти ігноруються
+        - При архівації pipeline автоматично архівуються всі його deals і activities
+        - Notification для архівованих activities видаляються
+        - При архівації deal автоматично архівуються всі його activities
+        - Після архівації надсилаються сповіщення всім причетним користувачам
+
+        **Видалення:**
+        - Manager не може видалити архів, що містить дані користувачів з іншої команди → 403
+        - Sales Rep не може видалити архів що містить дані інших користувачів → 403
+
+        **Розархівація** (`POST /api/archive/unarchive/`):
+        - Передаються списки id для розархівації: `pipelines`, `deals`, `activities`
+        - Вже розархівовані об'єкти ігноруються
+        - При розархівації pipeline автоматично розархівовуються пов'язані deals і activities
+        - При розархівації deal автоматично розархівовуються пов'язані activities
+        - Notification для розархівованих activities відновлюються
+        - Користувач може розархівувати тільки свої дані
       tags:
       - archive
       requestBody:
@@ -522,6 +886,47 @@ paths:
   /api/archive/{id}/:
     get:
       operationId: archive_retrieve
+      description: |-
+        Управління архівами.
+
+        **Доступні методи:** GET (list, retrieve), POST (create), DELETE
+
+        **Доступ:**
+        - Admin — всі архіви
+        - Manager — архіви що містять дані своєї команди
+        - Sales Rep — архіви що містять свої дані
+
+        **Примітка:** Manager і Sales Rep бачать тільки свої дані всередині архіву
+        (відфільтровані pipelines, deals, activities)
+
+        **Фільтрація:**
+        - `archiving_type` — фільтр за типом архівації
+        - `timestamp` — фільтр за датою архівації
+        - `archived_by` — фільтр за автором архівації
+
+        **Сортування:** `?ordering=archiving_type`, `?ordering=-timestamp`, `?ordering=archived_by`
+
+        **Створення:**
+        - `archived_by` встановлюється автоматично як поточний користувач
+            (якщо архівація автоматична, то `archived_by` встановлюється як None)
+        - Передаються списки id для архівації: `pipelines`, `deals`, `activities`
+        - Вже заархівовані об'єкти ігноруються
+        - При архівації pipeline автоматично архівуються всі його deals і activities
+        - Notification для архівованих activities видаляються
+        - При архівації deal автоматично архівуються всі його activities
+        - Після архівації надсилаються сповіщення всім причетним користувачам
+
+        **Видалення:**
+        - Manager не може видалити архів, що містить дані користувачів з іншої команди → 403
+        - Sales Rep не може видалити архів що містить дані інших користувачів → 403
+
+        **Розархівація** (`POST /api/archive/unarchive/`):
+        - Передаються списки id для розархівації: `pipelines`, `deals`, `activities`
+        - Вже розархівовані об'єкти ігноруються
+        - При розархівації pipeline автоматично розархівовуються пов'язані deals і activities
+        - При розархівації deal автоматично розархівовуються пов'язані activities
+        - Notification для розархівованих activities відновлюються
+        - Користувач може розархівувати тільки свої дані
       parameters:
       - in: path
         name: id
@@ -541,6 +946,12 @@ paths:
           description: ''
     delete:
       operationId: archive_destroy
+      description: |-
+        Видаляє архів.
+
+        **Обмеження:**
+        - Manager не може видалити архів що містить дані користувачів з іншої команди → 403
+        - Sales Rep не може видалити архів що містить дані інших користувачів → 403
       parameters:
       - in: path
         name: id
@@ -557,6 +968,13 @@ paths:
   /api/archive/unarchive/:
     post:
       operationId: archive_unarchive_create
+      description: |-
+        Розархівовує передані pipelines, deals, activities.
+
+        Передаються списки id: `pipelines`, `deals`, `activities`.
+        Користувач може розархівувати тільки свої дані відповідно до ролі.
+        При розархівації pipeline автоматично розархівовуються пов'язані deals і activities
+        що знаходяться в тому самому архіві.
       tags:
       - archive
       requestBody:
@@ -720,6 +1138,19 @@ paths:
   /api/companies/:
     get:
       operationId: companies_list
+      description: |-
+        Управління компаніями.
+
+        **Фільтрація:**
+        - `industry` — фільтр за галуззю
+        - `assigned_to` — фільтр за відповідальним
+
+        **Пошук:** `?search=<name>`, `?search=<industry>`, `?search=<email>`, `?search=<website>`
+
+        **Сортування:** `?ordering=name`, `?ordering=industry`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: query
         name: created_by
@@ -757,6 +1188,19 @@ paths:
           description: ''
     post:
       operationId: companies_create
+      description: |-
+        Управління компаніями.
+
+        **Фільтрація:**
+        - `industry` — фільтр за галуззю
+        - `assigned_to` — фільтр за відповідальним
+
+        **Пошук:** `?search=<name>`, `?search=<industry>`, `?search=<email>`, `?search=<website>`
+
+        **Сортування:** `?ordering=name`, `?ordering=industry`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       tags:
       - companies
       requestBody:
@@ -783,6 +1227,19 @@ paths:
   /api/companies/{id}/:
     get:
       operationId: companies_retrieve
+      description: |-
+        Управління компаніями.
+
+        **Фільтрація:**
+        - `industry` — фільтр за галуззю
+        - `assigned_to` — фільтр за відповідальним
+
+        **Пошук:** `?search=<name>`, `?search=<industry>`, `?search=<email>`, `?search=<website>`
+
+        **Сортування:** `?ordering=name`, `?ordering=industry`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: path
         name: id
@@ -804,6 +1261,19 @@ paths:
           description: ''
     put:
       operationId: companies_update
+      description: |-
+        Управління компаніями.
+
+        **Фільтрація:**
+        - `industry` — фільтр за галуззю
+        - `assigned_to` — фільтр за відповідальним
+
+        **Пошук:** `?search=<name>`, `?search=<industry>`, `?search=<email>`, `?search=<website>`
+
+        **Сортування:** `?ordering=name`, `?ordering=industry`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: path
         name: id
@@ -837,6 +1307,19 @@ paths:
           description: ''
     patch:
       operationId: companies_partial_update
+      description: |-
+        Управління компаніями.
+
+        **Фільтрація:**
+        - `industry` — фільтр за галуззю
+        - `assigned_to` — фільтр за відповідальним
+
+        **Пошук:** `?search=<name>`, `?search=<industry>`, `?search=<email>`, `?search=<website>`
+
+        **Сортування:** `?ordering=name`, `?ordering=industry`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: path
         name: id
@@ -869,6 +1352,19 @@ paths:
           description: ''
     delete:
       operationId: companies_destroy
+      description: |-
+        Управління компаніями.
+
+        **Фільтрація:**
+        - `industry` — фільтр за галуззю
+        - `assigned_to` — фільтр за відповідальним
+
+        **Пошук:** `?search=<name>`, `?search=<industry>`, `?search=<email>`, `?search=<website>`
+
+        **Сортування:** `?ordering=name`, `?ordering=industry`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: path
         name: id
@@ -887,6 +1383,12 @@ paths:
   /api/companies/{id}/add-contact/:
     post:
       operationId: companies_add_contact_create
+      description: |-
+        Додає контакт до компанії.
+
+        **Обмеження:**
+        - Контакт вже доданий до цієї компанії → 400
+        - Контакт вже доданий до іншої компанії → 400
       parameters:
       - in: path
         name: id
@@ -921,6 +1423,11 @@ paths:
   /api/companies/{id}/remove-contact/:
     post:
       operationId: companies_remove_contact_create
+      description: |-
+        Видаляє контакт з компанії.
+
+        **Обмеження:**
+        - Контакт не належить до цієї компанії → 400
       parameters:
       - in: path
         name: id
@@ -955,6 +1462,22 @@ paths:
   /api/contacts/:
     get:
       operationId: contacts_list
+      description: |-
+        Управління контактами.
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом контакту
+        - `lead_source` — фільтр за джерелом ліда
+        - `assigned_to` — фільтр за відповідальним
+        - `company` — фільтр за компанією
+
+        **Пошук:** `?search=<first_name>`, `?search=<last_name>`, `?search=<email>`,
+        `?search=<phone>`, `?search=<city>`, `?search=<status>`
+
+        **Сортування:** `?ordering=first_name`, `?ordering=last_name`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: query
         name: city
@@ -1037,6 +1560,22 @@ paths:
           description: ''
     post:
       operationId: contacts_create
+      description: |-
+        Управління контактами.
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом контакту
+        - `lead_source` — фільтр за джерелом ліда
+        - `assigned_to` — фільтр за відповідальним
+        - `company` — фільтр за компанією
+
+        **Пошук:** `?search=<first_name>`, `?search=<last_name>`, `?search=<email>`,
+        `?search=<phone>`, `?search=<city>`, `?search=<status>`
+
+        **Сортування:** `?ordering=first_name`, `?ordering=last_name`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       tags:
       - contacts
       requestBody:
@@ -1063,6 +1602,22 @@ paths:
   /api/contacts-export/:
     get:
       operationId: contacts_export_retrieve
+      description: |2-
+            Експорт контактів у CSV або Excel файл.
+
+            **Параметри запиту:**
+            - `file_format` — формат файлу: `csv` (за замовчуванням) або `excel`
+            - `created_by` — фільтр за автором контакту (UUID користувача)
+            - `status` — фільтр за статусом контакту
+
+            **Приклади:**
+            GET /api/contacts-export/                              → всі контакти у CSV
+            GET /api/contacts-export/?file_format=excel            → всі контакти у Excel
+            GET /api/contacts-export/?status=lead&file_format=csv  → leads у CSV
+
+        **Відповідь:** файл для завантаження
+        - CSV — `text/csv`
+        - Excel — `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
       tags:
       - contacts-export
       security:
@@ -1073,6 +1628,37 @@ paths:
   /api/contacts-import/:
     post:
       operationId: contacts_import_create
+      description: |2-
+                Імпорт контактів з CSV файлу.
+
+                **Формат запиту:** `multipart/form-data`
+
+                **Параметри:**
+                - `file` — CSV файл з контактами (обов'язковий)
+
+                **Формат CSV:**
+                    first_name,last_name,email,phone,city,status,lead_source
+                    Іванна,Коваль,ivanna@test.com,+380501234567,Lviv,lead,instagram
+
+            **Поведінка:**
+            - Спочатку виконується перевірка файлу без збереження (`dry_run`)
+            - Якщо є помилки — повертає 400 з описом помилок
+            - Якщо файл валідний — імпортує дані в БД
+            - Якщо контакт з таким email вже існує — оновлює його
+            - `created_by` встановлюється автоматично як поточний користувач
+
+            **Відповідь:**
+        ```json
+            {
+                "created": 5,
+                "updated": 2,
+                "skipped": 1
+            }
+        ```
+
+            **Помилки:**
+            - файл не передано → 400
+            - файл містить невалідні дані → 400
       tags:
       - contacts-import
       security:
@@ -1083,6 +1669,22 @@ paths:
   /api/contacts/{id}/:
     get:
       operationId: contacts_retrieve
+      description: |-
+        Управління контактами.
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом контакту
+        - `lead_source` — фільтр за джерелом ліда
+        - `assigned_to` — фільтр за відповідальним
+        - `company` — фільтр за компанією
+
+        **Пошук:** `?search=<first_name>`, `?search=<last_name>`, `?search=<email>`,
+        `?search=<phone>`, `?search=<city>`, `?search=<status>`
+
+        **Сортування:** `?ordering=first_name`, `?ordering=last_name`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: path
         name: id
@@ -1104,6 +1706,22 @@ paths:
           description: ''
     put:
       operationId: contacts_update
+      description: |-
+        Управління контактами.
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом контакту
+        - `lead_source` — фільтр за джерелом ліда
+        - `assigned_to` — фільтр за відповідальним
+        - `company` — фільтр за компанією
+
+        **Пошук:** `?search=<first_name>`, `?search=<last_name>`, `?search=<email>`,
+        `?search=<phone>`, `?search=<city>`, `?search=<status>`
+
+        **Сортування:** `?ordering=first_name`, `?ordering=last_name`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: path
         name: id
@@ -1137,6 +1755,22 @@ paths:
           description: ''
     patch:
       operationId: contacts_partial_update
+      description: |-
+        Управління контактами.
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом контакту
+        - `lead_source` — фільтр за джерелом ліда
+        - `assigned_to` — фільтр за відповідальним
+        - `company` — фільтр за компанією
+
+        **Пошук:** `?search=<first_name>`, `?search=<last_name>`, `?search=<email>`,
+        `?search=<phone>`, `?search=<city>`, `?search=<status>`
+
+        **Сортування:** `?ordering=first_name`, `?ordering=last_name`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: path
         name: id
@@ -1169,6 +1803,22 @@ paths:
           description: ''
     delete:
       operationId: contacts_destroy
+      description: |-
+        Управління контактами.
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом контакту
+        - `lead_source` — фільтр за джерелом ліда
+        - `assigned_to` — фільтр за відповідальним
+        - `company` — фільтр за компанією
+
+        **Пошук:** `?search=<first_name>`, `?search=<last_name>`, `?search=<email>`,
+        `?search=<phone>`, `?search=<city>`, `?search=<status>`
+
+        **Сортування:** `?ordering=first_name`, `?ordering=last_name`, `?ordering=-created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
       parameters:
       - in: path
         name: id
@@ -1187,6 +1837,30 @@ paths:
   /api/deals/:
     get:
       operationId: deals_list
+      description: |-
+        Управління угодами.
+
+        **Доступ:**
+        - Admin — всі угоди
+        - Manager — угоди своєї команди
+        - Sales Rep — тільки свої угоди
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом
+        - `stage` — фільтр за етапом
+        - `amount`, `amount_min`, `amount_max` — фільтр за сумою
+        - `assigned_to` — фільтр за відповідальним
+        - `pipeline` — фільтр за pipeline
+        - `expected_close_date` — фільтр за датою закриття
+        - `display_archived=true` — включити архівовані угоди (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<name>`
+
+        **Сортування:** `?ordering=name`, `?ordering=-amount`, `?ordering=expected_close_date`, `?ordering=created_at`
+
+        **Створення:**
+        - `product` встановлюється автоматично з pipeline
+        - `assigned_to` встановлюється автоматично з pipeline
       parameters:
       - name: ordering
         required: false
@@ -1215,6 +1889,30 @@ paths:
           description: ''
     post:
       operationId: deals_create
+      description: |-
+        Управління угодами.
+
+        **Доступ:**
+        - Admin — всі угоди
+        - Manager — угоди своєї команди
+        - Sales Rep — тільки свої угоди
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом
+        - `stage` — фільтр за етапом
+        - `amount`, `amount_min`, `amount_max` — фільтр за сумою
+        - `assigned_to` — фільтр за відповідальним
+        - `pipeline` — фільтр за pipeline
+        - `expected_close_date` — фільтр за датою закриття
+        - `display_archived=true` — включити архівовані угоди (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<name>`
+
+        **Сортування:** `?ordering=name`, `?ordering=-amount`, `?ordering=expected_close_date`, `?ordering=created_at`
+
+        **Створення:**
+        - `product` встановлюється автоматично з pipeline
+        - `assigned_to` встановлюється автоматично з pipeline
       tags:
       - deals
       requestBody:
@@ -1241,6 +1939,30 @@ paths:
   /api/deals/{id}/:
     get:
       operationId: deals_retrieve
+      description: |-
+        Управління угодами.
+
+        **Доступ:**
+        - Admin — всі угоди
+        - Manager — угоди своєї команди
+        - Sales Rep — тільки свої угоди
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом
+        - `stage` — фільтр за етапом
+        - `amount`, `amount_min`, `amount_max` — фільтр за сумою
+        - `assigned_to` — фільтр за відповідальним
+        - `pipeline` — фільтр за pipeline
+        - `expected_close_date` — фільтр за датою закриття
+        - `display_archived=true` — включити архівовані угоди (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<name>`
+
+        **Сортування:** `?ordering=name`, `?ordering=-amount`, `?ordering=expected_close_date`, `?ordering=created_at`
+
+        **Створення:**
+        - `product` встановлюється автоматично з pipeline
+        - `assigned_to` встановлюється автоматично з pipeline
       parameters:
       - in: path
         name: id
@@ -1260,6 +1982,30 @@ paths:
           description: ''
     put:
       operationId: deals_update
+      description: |-
+        Управління угодами.
+
+        **Доступ:**
+        - Admin — всі угоди
+        - Manager — угоди своєї команди
+        - Sales Rep — тільки свої угоди
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом
+        - `stage` — фільтр за етапом
+        - `amount`, `amount_min`, `amount_max` — фільтр за сумою
+        - `assigned_to` — фільтр за відповідальним
+        - `pipeline` — фільтр за pipeline
+        - `expected_close_date` — фільтр за датою закриття
+        - `display_archived=true` — включити архівовані угоди (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<name>`
+
+        **Сортування:** `?ordering=name`, `?ordering=-amount`, `?ordering=expected_close_date`, `?ordering=created_at`
+
+        **Створення:**
+        - `product` встановлюється автоматично з pipeline
+        - `assigned_to` встановлюється автоматично з pipeline
       parameters:
       - in: path
         name: id
@@ -1291,6 +2037,30 @@ paths:
           description: ''
     patch:
       operationId: deals_partial_update
+      description: |-
+        Управління угодами.
+
+        **Доступ:**
+        - Admin — всі угоди
+        - Manager — угоди своєї команди
+        - Sales Rep — тільки свої угоди
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом
+        - `stage` — фільтр за етапом
+        - `amount`, `amount_min`, `amount_max` — фільтр за сумою
+        - `assigned_to` — фільтр за відповідальним
+        - `pipeline` — фільтр за pipeline
+        - `expected_close_date` — фільтр за датою закриття
+        - `display_archived=true` — включити архівовані угоди (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<name>`
+
+        **Сортування:** `?ordering=name`, `?ordering=-amount`, `?ordering=expected_close_date`, `?ordering=created_at`
+
+        **Створення:**
+        - `product` встановлюється автоматично з pipeline
+        - `assigned_to` встановлюється автоматично з pipeline
       parameters:
       - in: path
         name: id
@@ -1321,6 +2091,30 @@ paths:
           description: ''
     delete:
       operationId: deals_destroy
+      description: |-
+        Управління угодами.
+
+        **Доступ:**
+        - Admin — всі угоди
+        - Manager — угоди своєї команди
+        - Sales Rep — тільки свої угоди
+
+        **Фільтрація:**
+        - `status` — фільтр за статусом
+        - `stage` — фільтр за етапом
+        - `amount`, `amount_min`, `amount_max` — фільтр за сумою
+        - `assigned_to` — фільтр за відповідальним
+        - `pipeline` — фільтр за pipeline
+        - `expected_close_date` — фільтр за датою закриття
+        - `display_archived=true` — включити архівовані угоди (за замовчуванням не показуються)
+
+        **Пошук:** `?search=<name>`
+
+        **Сортування:** `?ordering=name`, `?ordering=-amount`, `?ordering=expected_close_date`, `?ordering=created_at`
+
+        **Створення:**
+        - `product` встановлюється автоматично з pipeline
+        - `assigned_to` встановлюється автоматично з pipeline
       parameters:
       - in: path
         name: id
@@ -1337,6 +2131,20 @@ paths:
   /api/deals/{id}/change-stage/:
     post:
       operationId: deals_change_stage_create
+      description: |-
+        Змінює stage угоди.
+
+        **Обмеження:**
+        - Неможливо змінити stage завершеної угоди (`closed_at` не None)
+        - Неможливо змінити stage угоди на паузі (`status=ON_HOLD`)
+        - Якщо переданий stage збігається з поточним — зміни не вносяться
+
+        **Автоматичні зміни:**
+        - `status` встановлюється автоматично залежно від нового stage:
+            - `NEW_LEAD` → `NEW`
+            - `CLOSED_WON` / `CLOSED_LOST` → `CLOSED`
+            - решта → `IN_PROGRESS`
+        - `closed_at` встановлюється автоматично при `CLOSED_WON` або `CLOSED_LOST`
       parameters:
       - in: path
         name: id
@@ -1369,6 +2177,18 @@ paths:
   /api/deals/{id}/hold/:
     post:
       operationId: deals_hold_create
+      description: |-
+        Ставить угоду на паузу або знімає з паузи.
+
+        **Обмеження:**
+        - Неможливо змінити статус завершеної угоди (`closed_at` не None)
+
+        **Поведінка:**
+        - Якщо угода активна → ставить на паузу (`status=ON_HOLD`):
+            - скасовує всі ненадіслані сповіщення по активностях угоди
+        - Якщо угода на паузі → знімає з паузи:
+            - `status` встановлюється відповідно до поточного stage
+            - відновлює сповіщення для незавершених і непрострочених активностей
       parameters:
       - in: path
         name: id
@@ -1401,6 +2221,7 @@ paths:
   /api/deals/{id}/stage-history/:
     get:
       operationId: deals_stage_history_retrieve
+      description: Повертає історію змін stage угоди у зворотному хронологічному порядку.
       parameters:
       - in: path
         name: id
@@ -1418,9 +2239,271 @@ paths:
               schema:
                 $ref: '#/components/schemas/Deal'
           description: ''
+  /api/notes/:
+    get:
+      operationId: notes_list
+      description: |-
+        Управління нотатками.
+
+        **Доступ:** тільки власні нотатки поточного користувача.
+
+        **Фільтрація:**
+        - `deal` — фільтр за угодою
+        - `contact` — фільтр за контактом
+        - `created_at` — фільтр за часом створення
+
+        **Пошук:** `?search=<title>`, `?search=<deal>`, `?search=<contact>`
+
+        **Сортування:** `?ordering=title`, `?ordering=created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - якщо вказано 'deal', але не вказано 'contact', то 'contact' автоматично заповнюється значенням 'deal.contact'
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - notes
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Note'
+          description: ''
+    post:
+      operationId: notes_create
+      description: |-
+        Управління нотатками.
+
+        **Доступ:** тільки власні нотатки поточного користувача.
+
+        **Фільтрація:**
+        - `deal` — фільтр за угодою
+        - `contact` — фільтр за контактом
+        - `created_at` — фільтр за часом створення
+
+        **Пошук:** `?search=<title>`, `?search=<deal>`, `?search=<contact>`
+
+        **Сортування:** `?ordering=title`, `?ordering=created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - якщо вказано 'deal', але не вказано 'contact', то 'contact' автоматично заповнюється значенням 'deal.contact'
+      tags:
+      - notes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Note'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Note'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Note'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+          description: ''
+  /api/notes/{id}/:
+    get:
+      operationId: notes_retrieve
+      description: |-
+        Управління нотатками.
+
+        **Доступ:** тільки власні нотатки поточного користувача.
+
+        **Фільтрація:**
+        - `deal` — фільтр за угодою
+        - `contact` — фільтр за контактом
+        - `created_at` — фільтр за часом створення
+
+        **Пошук:** `?search=<title>`, `?search=<deal>`, `?search=<contact>`
+
+        **Сортування:** `?ordering=title`, `?ordering=created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - якщо вказано 'deal', але не вказано 'contact', то 'contact' автоматично заповнюється значенням 'deal.contact'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notes
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+          description: ''
+    put:
+      operationId: notes_update
+      description: |-
+        Управління нотатками.
+
+        **Доступ:** тільки власні нотатки поточного користувача.
+
+        **Фільтрація:**
+        - `deal` — фільтр за угодою
+        - `contact` — фільтр за контактом
+        - `created_at` — фільтр за часом створення
+
+        **Пошук:** `?search=<title>`, `?search=<deal>`, `?search=<contact>`
+
+        **Сортування:** `?ordering=title`, `?ordering=created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - якщо вказано 'deal', але не вказано 'contact', то 'contact' автоматично заповнюється значенням 'deal.contact'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Note'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Note'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Note'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+          description: ''
+    patch:
+      operationId: notes_partial_update
+      description: |-
+        Управління нотатками.
+
+        **Доступ:** тільки власні нотатки поточного користувача.
+
+        **Фільтрація:**
+        - `deal` — фільтр за угодою
+        - `contact` — фільтр за контактом
+        - `created_at` — фільтр за часом створення
+
+        **Пошук:** `?search=<title>`, `?search=<deal>`, `?search=<contact>`
+
+        **Сортування:** `?ordering=title`, `?ordering=created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - якщо вказано 'deal', але не вказано 'contact', то 'contact' автоматично заповнюється значенням 'deal.contact'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedNote'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedNote'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedNote'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+          description: ''
+    delete:
+      operationId: notes_destroy
+      description: |-
+        Управління нотатками.
+
+        **Доступ:** тільки власні нотатки поточного користувача.
+
+        **Фільтрація:**
+        - `deal` — фільтр за угодою
+        - `contact` — фільтр за контактом
+        - `created_at` — фільтр за часом створення
+
+        **Пошук:** `?search=<title>`, `?search=<deal>`, `?search=<contact>`
+
+        **Сортування:** `?ordering=title`, `?ordering=created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - якщо вказано 'deal', але не вказано 'contact', то 'contact' автоматично заповнюється значенням 'deal.contact'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - notes
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/notifications/:
     get:
       operationId: notifications_list
+      description: |-
+        Управління сповіщеннями користувача.
+
+        **Доступ:** тільки власні сповіщення поточного користувача.
+
+        **Обмеження:**
+        - POST, PUT, PATCH — недоступні (сповіщення створюються автоматично системою)
+        - Повертаються тільки надіслані сповіщення (`sent_at` не None)
+
+        **Сортування:** `?ordering=notify_at`, `?ordering=-sent_at`, `?ordering=read_at`
       parameters:
       - name: ordering
         required: false
@@ -1443,6 +2526,16 @@ paths:
           description: ''
     post:
       operationId: notifications_create
+      description: |-
+        Управління сповіщеннями користувача.
+
+        **Доступ:** тільки власні сповіщення поточного користувача.
+
+        **Обмеження:**
+        - POST, PUT, PATCH — недоступні (сповіщення створюються автоматично системою)
+        - Повертаються тільки надіслані сповіщення (`sent_at` не None)
+
+        **Сортування:** `?ordering=notify_at`, `?ordering=-sent_at`, `?ordering=read_at`
       tags:
       - notifications
       requestBody:
@@ -1468,6 +2561,16 @@ paths:
   /api/notifications/{id}/:
     get:
       operationId: notifications_retrieve
+      description: |-
+        Управління сповіщеннями користувача.
+
+        **Доступ:** тільки власні сповіщення поточного користувача.
+
+        **Обмеження:**
+        - POST, PUT, PATCH — недоступні (сповіщення створюються автоматично системою)
+        - Повертаються тільки надіслані сповіщення (`sent_at` не None)
+
+        **Сортування:** `?ordering=notify_at`, `?ordering=-sent_at`, `?ordering=read_at`
       parameters:
       - in: path
         name: id
@@ -1487,6 +2590,16 @@ paths:
           description: ''
     put:
       operationId: notifications_update
+      description: |-
+        Управління сповіщеннями користувача.
+
+        **Доступ:** тільки власні сповіщення поточного користувача.
+
+        **Обмеження:**
+        - POST, PUT, PATCH — недоступні (сповіщення створюються автоматично системою)
+        - Повертаються тільки надіслані сповіщення (`sent_at` не None)
+
+        **Сортування:** `?ordering=notify_at`, `?ordering=-sent_at`, `?ordering=read_at`
       parameters:
       - in: path
         name: id
@@ -1517,6 +2630,16 @@ paths:
           description: ''
     patch:
       operationId: notifications_partial_update
+      description: |-
+        Управління сповіщеннями користувача.
+
+        **Доступ:** тільки власні сповіщення поточного користувача.
+
+        **Обмеження:**
+        - POST, PUT, PATCH — недоступні (сповіщення створюються автоматично системою)
+        - Повертаються тільки надіслані сповіщення (`sent_at` не None)
+
+        **Сортування:** `?ordering=notify_at`, `?ordering=-sent_at`, `?ordering=read_at`
       parameters:
       - in: path
         name: id
@@ -1547,6 +2670,16 @@ paths:
           description: ''
     delete:
       operationId: notifications_destroy
+      description: |-
+        Управління сповіщеннями користувача.
+
+        **Доступ:** тільки власні сповіщення поточного користувача.
+
+        **Обмеження:**
+        - POST, PUT, PATCH — недоступні (сповіщення створюються автоматично системою)
+        - Повертаються тільки надіслані сповіщення (`sent_at` не None)
+
+        **Сортування:** `?ordering=notify_at`, `?ordering=-sent_at`, `?ordering=read_at`
       parameters:
       - in: path
         name: id
@@ -1563,6 +2696,11 @@ paths:
   /api/notifications/{id}/mark-as-read/:
     post:
       operationId: notifications_mark_as_read_create
+      description: |-
+        Позначає сповіщення як прочитане.
+
+        Встановлює `read_at` на поточний час.
+        Якщо сповіщення вже прочитане — повертає 204 без змін.
       parameters:
       - in: path
         name: id
@@ -1594,6 +2732,20 @@ paths:
   /api/pipelines/:
     get:
       operationId: pipelines_list
+      description: |-
+        Управління pipeline.
+
+        **Доступ:**
+        - Admin — всі pipeline
+        - Manager — pipeline своєї команди
+        - Sales Rep — тільки свої pipeline
+
+        **Фільтрація:**
+        - `display_archived=true` — включити архівовані pipeline (за замовчуванням не показуються)
+
+        **Створення:**
+        - якщо `assigned_to` не передано — встановлюється автоматично як поточний користувач
+        - `product` — обов'язкове при створенні, не може бути змінене після створення
       tags:
       - pipelines
       security:
@@ -1609,6 +2761,20 @@ paths:
           description: ''
     post:
       operationId: pipelines_create
+      description: |-
+        Управління pipeline.
+
+        **Доступ:**
+        - Admin — всі pipeline
+        - Manager — pipeline своєї команди
+        - Sales Rep — тільки свої pipeline
+
+        **Фільтрація:**
+        - `display_archived=true` — включити архівовані pipeline (за замовчуванням не показуються)
+
+        **Створення:**
+        - якщо `assigned_to` не передано — встановлюється автоматично як поточний користувач
+        - `product` — обов'язкове при створенні, не може бути змінене після створення
       tags:
       - pipelines
       requestBody:
@@ -1635,6 +2801,20 @@ paths:
   /api/pipelines/{id}/:
     get:
       operationId: pipelines_retrieve
+      description: |-
+        Управління pipeline.
+
+        **Доступ:**
+        - Admin — всі pipeline
+        - Manager — pipeline своєї команди
+        - Sales Rep — тільки свої pipeline
+
+        **Фільтрація:**
+        - `display_archived=true` — включити архівовані pipeline (за замовчуванням не показуються)
+
+        **Створення:**
+        - якщо `assigned_to` не передано — встановлюється автоматично як поточний користувач
+        - `product` — обов'язкове при створенні, не може бути змінене після створення
       parameters:
       - in: path
         name: id
@@ -1654,6 +2834,20 @@ paths:
           description: ''
     put:
       operationId: pipelines_update
+      description: |-
+        Управління pipeline.
+
+        **Доступ:**
+        - Admin — всі pipeline
+        - Manager — pipeline своєї команди
+        - Sales Rep — тільки свої pipeline
+
+        **Фільтрація:**
+        - `display_archived=true` — включити архівовані pipeline (за замовчуванням не показуються)
+
+        **Створення:**
+        - якщо `assigned_to` не передано — встановлюється автоматично як поточний користувач
+        - `product` — обов'язкове при створенні, не може бути змінене після створення
       parameters:
       - in: path
         name: id
@@ -1685,6 +2879,20 @@ paths:
           description: ''
     patch:
       operationId: pipelines_partial_update
+      description: |-
+        Управління pipeline.
+
+        **Доступ:**
+        - Admin — всі pipeline
+        - Manager — pipeline своєї команди
+        - Sales Rep — тільки свої pipeline
+
+        **Фільтрація:**
+        - `display_archived=true` — включити архівовані pipeline (за замовчуванням не показуються)
+
+        **Створення:**
+        - якщо `assigned_to` не передано — встановлюється автоматично як поточний користувач
+        - `product` — обов'язкове при створенні, не може бути змінене після створення
       parameters:
       - in: path
         name: id
@@ -1715,6 +2923,20 @@ paths:
           description: ''
     delete:
       operationId: pipelines_destroy
+      description: |-
+        Управління pipeline.
+
+        **Доступ:**
+        - Admin — всі pipeline
+        - Manager — pipeline своєї команди
+        - Sales Rep — тільки свої pipeline
+
+        **Фільтрація:**
+        - `display_archived=true` — включити архівовані pipeline (за замовчуванням не показуються)
+
+        **Створення:**
+        - якщо `assigned_to` не передано — встановлюється автоматично як поточний користувач
+        - `product` — обов'язкове при створенні, не може бути змінене після створення
       parameters:
       - in: path
         name: id
@@ -1731,6 +2953,15 @@ paths:
   /api/products/:
     get:
       operationId: products_list
+      description: |-
+        Управління продуктами.
+
+        **Доступ:**
+        - Sales Rep і вище — перегляд списку та деталей продукту
+        - Manager і вище — створення, оновлення, видалення
+
+        **Примітка:**
+        - Sales Rep не бачить поле `teams` при перегляді продукту
       tags:
       - products
       security:
@@ -1746,6 +2977,15 @@ paths:
           description: ''
     post:
       operationId: products_create
+      description: |-
+        Управління продуктами.
+
+        **Доступ:**
+        - Sales Rep і вище — перегляд списку та деталей продукту
+        - Manager і вище — створення, оновлення, видалення
+
+        **Примітка:**
+        - Sales Rep не бачить поле `teams` при перегляді продукту
       tags:
       - products
       requestBody:
@@ -1772,6 +3012,15 @@ paths:
   /api/products/{id}/:
     get:
       operationId: products_retrieve
+      description: |-
+        Управління продуктами.
+
+        **Доступ:**
+        - Sales Rep і вище — перегляд списку та деталей продукту
+        - Manager і вище — створення, оновлення, видалення
+
+        **Примітка:**
+        - Sales Rep не бачить поле `teams` при перегляді продукту
       parameters:
       - in: path
         name: id
@@ -1793,6 +3042,15 @@ paths:
           description: ''
     put:
       operationId: products_update
+      description: |-
+        Управління продуктами.
+
+        **Доступ:**
+        - Sales Rep і вище — перегляд списку та деталей продукту
+        - Manager і вище — створення, оновлення, видалення
+
+        **Примітка:**
+        - Sales Rep не бачить поле `teams` при перегляді продукту
       parameters:
       - in: path
         name: id
@@ -1826,6 +3084,15 @@ paths:
           description: ''
     patch:
       operationId: products_partial_update
+      description: |-
+        Управління продуктами.
+
+        **Доступ:**
+        - Sales Rep і вище — перегляд списку та деталей продукту
+        - Manager і вище — створення, оновлення, видалення
+
+        **Примітка:**
+        - Sales Rep не бачить поле `teams` при перегляді продукту
       parameters:
       - in: path
         name: id
@@ -1858,6 +3125,15 @@ paths:
           description: ''
     delete:
       operationId: products_destroy
+      description: |-
+        Управління продуктами.
+
+        **Доступ:**
+        - Sales Rep і вище — перегляд списку та деталей продукту
+        - Manager і вище — створення, оновлення, видалення
+
+        **Примітка:**
+        - Sales Rep не бачить поле `teams` при перегляді продукту
       parameters:
       - in: path
         name: id
@@ -1876,6 +3152,22 @@ paths:
   /api/reports/activities/:
     get:
       operationId: reports_activities_retrieve
+      description: |-
+        Звіт по активностях у CSV або Excel файлі.
+
+        **Доступ:**
+        - Admin — всі активності
+        - Manager — активності своєї команди
+        - Sales Rep — тільки свої активності
+
+        **Параметри запиту:**
+        - `file_format` — формат файлу: `csv` (за замовчуванням) або `excel`
+        - `assigned_to` — фільтр за відповідальним (UUID користувача)
+        - `status` — фільтр за статусом активності
+
+        **Відповідь:** файл для завантаження з датою і часом експорту в назві
+        - CSV — `activities_report_DD.MM.YYYY_HH-MM.csv`
+        - Excel — `activities_report_DD.MM.YYYY_HH-MM.xlsx`
       tags:
       - reports
       security:
@@ -1886,6 +3178,17 @@ paths:
   /api/reports/contacts/:
     get:
       operationId: reports_contacts_retrieve
+      description: |-
+        Звіт по контактах у CSV або Excel файлі.
+
+        **Параметри запиту:**
+        - `file_format` — формат файлу: `csv` (за замовчуванням) або `excel`
+        - `created_by` — фільтр за автором контакту (UUID користувача)
+        - `status` — фільтр за статусом контакту
+
+        **Відповідь:** файл для завантаження з датою і часом експорту в назві
+        - CSV — `contacts_report_DD.MM.YYYY_HH-MM.csv`
+        - Excel — `contacts_report_DD.MM.YYYY_HH-MM.xlsx`
       tags:
       - reports
       security:
@@ -1896,6 +3199,22 @@ paths:
   /api/reports/deals/:
     get:
       operationId: reports_deals_retrieve
+      description: |-
+        Звіт по угодах у CSV або Excel файлі.
+
+        **Доступ:**
+        - Admin — всі угоди
+        - Manager — угоди своєї команди
+        - Sales Rep — тільки свої угоди
+
+        **Параметри запиту:**
+        - `file_format` — формат файлу: `csv` (за замовчуванням) або `excel`
+        - `assigned_to` — фільтр за відповідальним (UUID користувача)
+        - `status` — фільтр за статусом угоди
+
+        **Відповідь:** файл для завантаження з датою і часом експорту в назві
+        - CSV — `deals_report_DD.MM.YYYY_HH-MM.csv`
+        - Excel — `deals_report_DD.MM.YYYY_HH-MM.xlsx`
       tags:
       - reports
       security:
@@ -2052,6 +3371,53 @@ paths:
   /api/teams/:
     get:
       operationId: teams_list
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       tags:
       - teams
       security:
@@ -2067,6 +3433,53 @@ paths:
           description: ''
     post:
       operationId: teams_create
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       tags:
       - teams
       requestBody:
@@ -2093,6 +3506,53 @@ paths:
   /api/teams/{id}/:
     get:
       operationId: teams_retrieve
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       parameters:
       - in: path
         name: id
@@ -2112,6 +3572,53 @@ paths:
           description: ''
     put:
       operationId: teams_update
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       parameters:
       - in: path
         name: id
@@ -2143,6 +3650,53 @@ paths:
           description: ''
     patch:
       operationId: teams_partial_update
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       parameters:
       - in: path
         name: id
@@ -2173,6 +3727,53 @@ paths:
           description: ''
     delete:
       operationId: teams_destroy
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       parameters:
       - in: path
         name: id
@@ -2189,6 +3790,53 @@ paths:
   /api/teams/{id}/add-product/:
     post:
       operationId: teams_add_product_create
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       parameters:
       - in: path
         name: id
@@ -2221,6 +3869,53 @@ paths:
   /api/teams/{id}/add-user/:
     post:
       operationId: teams_add_user_create
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       parameters:
       - in: path
         name: id
@@ -2253,6 +3948,53 @@ paths:
   /api/teams/{id}/remove-product/:
     post:
       operationId: teams_remove_product_create
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       parameters:
       - in: path
         name: id
@@ -2285,6 +4027,53 @@ paths:
   /api/teams/{id}/remove-user/:
     post:
       operationId: teams_remove_user_create
+      description: |-
+        Управління командами.
+
+        **Доступ:**
+        - Admin — перегляд усіх команд, створення, повне та часткове оновлення, видалення команд, керування користувачами
+            та продуктами команд.
+        - Manager — перегляд і часткове оновлення власної команди.
+        - Інші ролі — доступ до endpoints управління командами заборонений.
+
+        **Endpoints:**
+        - `GET /teams/` — список команд.
+        - `GET /teams/{id}/` — отримання команди за ID.
+        - `POST /teams/` — створення команди (Admin).
+        - `PUT /teams/{id}/` — повне оновлення команди (Admin).
+        - `PATCH /teams/{id}/` — часткове оновлення команди (Admin, Manager).
+        - `DELETE /teams/{id}/` — видалення команди (Admin).
+        - `POST /teams/{id}/add-user/` — додавання користувача до команди (Admin).
+        - `POST /teams/{id}/remove-user/` — видалення користувача з команди (Admin).
+        - `POST /teams/{id}/add-product/` — додавання продукту до команди (Admin, Manager).
+        - `POST /teams/{id}/remove-product/` — видалення продукту з команди (Admin, Manager).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усі команди.
+        - Manager — бачить лише власну команду.
+        - Інші ролі — queryset порожній.
+
+        **Додавання користувача (`add-user`):**
+        - `user` — ID користувача, якого потрібно додати.
+        - Користувач не може бути повторно доданий до тієї самої команди.
+        - Користувач не може бути доданий до команди, якщо вже належить до іншої команди.
+        - Після додавання користувача автоматично створюються Pipeline для всіх продуктів команди.
+
+        **Видалення користувача (`remove-user`):**
+        - `user` — ID користувача, якого потрібно видалити.
+        - Користувач повинен належати до вказаної команди.
+        - Після видалення користувача з команди асинхронно архівуються його Pipeline, Deal та Activity.
+
+        **Додавання продукту (`add-product`):**
+        - `product` — ID продукту, який потрібно додати.
+        - Продукт не може бути повторно доданий до команди.
+        - Після додавання продукту автоматично створюються Pipeline для всіх користувачів команди.
+
+        **Видалення продукту (`remove-product`):**
+        - `product` — ID продукту, який потрібно видалити.
+        - Продукт повинен бути пов'язаний із командою.
+        - Після видалення продукту з команди асинхронно архівуються пов'язані
+            Pipeline, Deal та Activity користувачів цієї команди.
       parameters:
       - in: path
         name: id
@@ -2317,6 +4106,37 @@ paths:
   /api/users/:
     get:
       operationId: users_list
+      description: |-
+        Управління користувачами.
+
+        **Доступ:**
+        - Admin — перегляд усіх користувачів, повне та часткове оновлення, видалення.
+        - Manager — перегляд користувачів своєї команди та часткове оновлення їхніх даних.
+        - Admin — доступ до власного профілю через `me` (GET, PATCH).
+        - Manager — доступ до власного профілю через `me` (GET, PATCH).
+        - Sales Rep — доступ до власного профілю через `me` (GET, PATCH).
+        - Employee — доступ до власного профілю через `me` (GET, PATCH).
+        - інші ролі — доступ до endpoints управління користувачами заборонений.
+
+        **Endpoints:**
+        - `GET /users/` — список користувачів.
+        - `GET /users/{id}/` — отримання користувача за ID.
+        - `PUT /users/{id}/` — повне оновлення користувача (Admin).
+        - `PATCH /users/{id}/` — часткове оновлення користувача (Admin, Manager).
+        - `DELETE /users/{id}/` — видалення користувача (Admin).
+        - `GET /users/me/` — отримання власного профілю (Admin, Manager, Sales Rep, Employee).
+        - `PATCH /users/me/` — часткове оновлення власного профілю (Admin, Manager, Sales Rep, Employee).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усіх користувачів.
+        - Manager — бачить лише користувачів своєї команди.
+        - Інші ролі — queryset порожній.
+
+        **Власний профіль (`me`):**
+        - `GET` повертає дані через `MeSerializer`.
+        - `PATCH` оновлює дані через `MeUpdateSerializer`.
+        - Підтримується завантаження аватара через `multipart/form-data`.
+        - Оновлюються лише передані поля.
       tags:
       - users
       security:
@@ -2333,6 +4153,37 @@ paths:
   /api/users/{id}/:
     get:
       operationId: users_retrieve
+      description: |-
+        Управління користувачами.
+
+        **Доступ:**
+        - Admin — перегляд усіх користувачів, повне та часткове оновлення, видалення.
+        - Manager — перегляд користувачів своєї команди та часткове оновлення їхніх даних.
+        - Admin — доступ до власного профілю через `me` (GET, PATCH).
+        - Manager — доступ до власного профілю через `me` (GET, PATCH).
+        - Sales Rep — доступ до власного профілю через `me` (GET, PATCH).
+        - Employee — доступ до власного профілю через `me` (GET, PATCH).
+        - інші ролі — доступ до endpoints управління користувачами заборонений.
+
+        **Endpoints:**
+        - `GET /users/` — список користувачів.
+        - `GET /users/{id}/` — отримання користувача за ID.
+        - `PUT /users/{id}/` — повне оновлення користувача (Admin).
+        - `PATCH /users/{id}/` — часткове оновлення користувача (Admin, Manager).
+        - `DELETE /users/{id}/` — видалення користувача (Admin).
+        - `GET /users/me/` — отримання власного профілю (Admin, Manager, Sales Rep, Employee).
+        - `PATCH /users/me/` — часткове оновлення власного профілю (Admin, Manager, Sales Rep, Employee).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усіх користувачів.
+        - Manager — бачить лише користувачів своєї команди.
+        - Інші ролі — queryset порожній.
+
+        **Власний профіль (`me`):**
+        - `GET` повертає дані через `MeSerializer`.
+        - `PATCH` оновлює дані через `MeUpdateSerializer`.
+        - Підтримується завантаження аватара через `multipart/form-data`.
+        - Оновлюються лише передані поля.
       parameters:
       - in: path
         name: id
@@ -2352,6 +4203,37 @@ paths:
           description: ''
     put:
       operationId: users_update
+      description: |-
+        Управління користувачами.
+
+        **Доступ:**
+        - Admin — перегляд усіх користувачів, повне та часткове оновлення, видалення.
+        - Manager — перегляд користувачів своєї команди та часткове оновлення їхніх даних.
+        - Admin — доступ до власного профілю через `me` (GET, PATCH).
+        - Manager — доступ до власного профілю через `me` (GET, PATCH).
+        - Sales Rep — доступ до власного профілю через `me` (GET, PATCH).
+        - Employee — доступ до власного профілю через `me` (GET, PATCH).
+        - інші ролі — доступ до endpoints управління користувачами заборонений.
+
+        **Endpoints:**
+        - `GET /users/` — список користувачів.
+        - `GET /users/{id}/` — отримання користувача за ID.
+        - `PUT /users/{id}/` — повне оновлення користувача (Admin).
+        - `PATCH /users/{id}/` — часткове оновлення користувача (Admin, Manager).
+        - `DELETE /users/{id}/` — видалення користувача (Admin).
+        - `GET /users/me/` — отримання власного профілю (Admin, Manager, Sales Rep, Employee).
+        - `PATCH /users/me/` — часткове оновлення власного профілю (Admin, Manager, Sales Rep, Employee).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усіх користувачів.
+        - Manager — бачить лише користувачів своєї команди.
+        - Інші ролі — queryset порожній.
+
+        **Власний профіль (`me`):**
+        - `GET` повертає дані через `MeSerializer`.
+        - `PATCH` оновлює дані через `MeUpdateSerializer`.
+        - Підтримується завантаження аватара через `multipart/form-data`.
+        - Оновлюються лише передані поля.
       parameters:
       - in: path
         name: id
@@ -2383,6 +4265,37 @@ paths:
           description: ''
     patch:
       operationId: users_partial_update
+      description: |-
+        Управління користувачами.
+
+        **Доступ:**
+        - Admin — перегляд усіх користувачів, повне та часткове оновлення, видалення.
+        - Manager — перегляд користувачів своєї команди та часткове оновлення їхніх даних.
+        - Admin — доступ до власного профілю через `me` (GET, PATCH).
+        - Manager — доступ до власного профілю через `me` (GET, PATCH).
+        - Sales Rep — доступ до власного профілю через `me` (GET, PATCH).
+        - Employee — доступ до власного профілю через `me` (GET, PATCH).
+        - інші ролі — доступ до endpoints управління користувачами заборонений.
+
+        **Endpoints:**
+        - `GET /users/` — список користувачів.
+        - `GET /users/{id}/` — отримання користувача за ID.
+        - `PUT /users/{id}/` — повне оновлення користувача (Admin).
+        - `PATCH /users/{id}/` — часткове оновлення користувача (Admin, Manager).
+        - `DELETE /users/{id}/` — видалення користувача (Admin).
+        - `GET /users/me/` — отримання власного профілю (Admin, Manager, Sales Rep, Employee).
+        - `PATCH /users/me/` — часткове оновлення власного профілю (Admin, Manager, Sales Rep, Employee).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усіх користувачів.
+        - Manager — бачить лише користувачів своєї команди.
+        - Інші ролі — queryset порожній.
+
+        **Власний профіль (`me`):**
+        - `GET` повертає дані через `MeSerializer`.
+        - `PATCH` оновлює дані через `MeUpdateSerializer`.
+        - Підтримується завантаження аватара через `multipart/form-data`.
+        - Оновлюються лише передані поля.
       parameters:
       - in: path
         name: id
@@ -2413,6 +4326,37 @@ paths:
           description: ''
     delete:
       operationId: users_destroy
+      description: |-
+        Управління користувачами.
+
+        **Доступ:**
+        - Admin — перегляд усіх користувачів, повне та часткове оновлення, видалення.
+        - Manager — перегляд користувачів своєї команди та часткове оновлення їхніх даних.
+        - Admin — доступ до власного профілю через `me` (GET, PATCH).
+        - Manager — доступ до власного профілю через `me` (GET, PATCH).
+        - Sales Rep — доступ до власного профілю через `me` (GET, PATCH).
+        - Employee — доступ до власного профілю через `me` (GET, PATCH).
+        - інші ролі — доступ до endpoints управління користувачами заборонений.
+
+        **Endpoints:**
+        - `GET /users/` — список користувачів.
+        - `GET /users/{id}/` — отримання користувача за ID.
+        - `PUT /users/{id}/` — повне оновлення користувача (Admin).
+        - `PATCH /users/{id}/` — часткове оновлення користувача (Admin, Manager).
+        - `DELETE /users/{id}/` — видалення користувача (Admin).
+        - `GET /users/me/` — отримання власного профілю (Admin, Manager, Sales Rep, Employee).
+        - `PATCH /users/me/` — часткове оновлення власного профілю (Admin, Manager, Sales Rep, Employee).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усіх користувачів.
+        - Manager — бачить лише користувачів своєї команди.
+        - Інші ролі — queryset порожній.
+
+        **Власний профіль (`me`):**
+        - `GET` повертає дані через `MeSerializer`.
+        - `PATCH` оновлює дані через `MeUpdateSerializer`.
+        - Підтримується завантаження аватара через `multipart/form-data`.
+        - Оновлюються лише передані поля.
       parameters:
       - in: path
         name: id
@@ -2429,6 +4373,37 @@ paths:
   /api/users/me/:
     get:
       operationId: users_me_retrieve
+      description: |-
+        Управління користувачами.
+
+        **Доступ:**
+        - Admin — перегляд усіх користувачів, повне та часткове оновлення, видалення.
+        - Manager — перегляд користувачів своєї команди та часткове оновлення їхніх даних.
+        - Admin — доступ до власного профілю через `me` (GET, PATCH).
+        - Manager — доступ до власного профілю через `me` (GET, PATCH).
+        - Sales Rep — доступ до власного профілю через `me` (GET, PATCH).
+        - Employee — доступ до власного профілю через `me` (GET, PATCH).
+        - інші ролі — доступ до endpoints управління користувачами заборонений.
+
+        **Endpoints:**
+        - `GET /users/` — список користувачів.
+        - `GET /users/{id}/` — отримання користувача за ID.
+        - `PUT /users/{id}/` — повне оновлення користувача (Admin).
+        - `PATCH /users/{id}/` — часткове оновлення користувача (Admin, Manager).
+        - `DELETE /users/{id}/` — видалення користувача (Admin).
+        - `GET /users/me/` — отримання власного профілю (Admin, Manager, Sales Rep, Employee).
+        - `PATCH /users/me/` — часткове оновлення власного профілю (Admin, Manager, Sales Rep, Employee).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усіх користувачів.
+        - Manager — бачить лише користувачів своєї команди.
+        - Інші ролі — queryset порожній.
+
+        **Власний профіль (`me`):**
+        - `GET` повертає дані через `MeSerializer`.
+        - `PATCH` оновлює дані через `MeUpdateSerializer`.
+        - Підтримується завантаження аватара через `multipart/form-data`.
+        - Оновлюються лише передані поля.
       tags:
       - users
       security:
@@ -2442,6 +4417,37 @@ paths:
           description: ''
     patch:
       operationId: users_me_partial_update
+      description: |-
+        Управління користувачами.
+
+        **Доступ:**
+        - Admin — перегляд усіх користувачів, повне та часткове оновлення, видалення.
+        - Manager — перегляд користувачів своєї команди та часткове оновлення їхніх даних.
+        - Admin — доступ до власного профілю через `me` (GET, PATCH).
+        - Manager — доступ до власного профілю через `me` (GET, PATCH).
+        - Sales Rep — доступ до власного профілю через `me` (GET, PATCH).
+        - Employee — доступ до власного профілю через `me` (GET, PATCH).
+        - інші ролі — доступ до endpoints управління користувачами заборонений.
+
+        **Endpoints:**
+        - `GET /users/` — список користувачів.
+        - `GET /users/{id}/` — отримання користувача за ID.
+        - `PUT /users/{id}/` — повне оновлення користувача (Admin).
+        - `PATCH /users/{id}/` — часткове оновлення користувача (Admin, Manager).
+        - `DELETE /users/{id}/` — видалення користувача (Admin).
+        - `GET /users/me/` — отримання власного профілю (Admin, Manager, Sales Rep, Employee).
+        - `PATCH /users/me/` — часткове оновлення власного профілю (Admin, Manager, Sales Rep, Employee).
+
+        **Обмеження доступу до даних:**
+        - Admin — бачить усіх користувачів.
+        - Manager — бачить лише користувачів своєї команди.
+        - Інші ролі — queryset порожній.
+
+        **Власний профіль (`me`):**
+        - `GET` повертає дані через `MeSerializer`.
+        - `PATCH` оновлює дані через `MeUpdateSerializer`.
+        - Підтримується завантаження аватара через `multipart/form-data`.
+        - Оновлюються лише передані поля.
       tags:
       - users
       requestBody:
@@ -2468,6 +4474,19 @@ components:
   schemas:
     Activity:
       type: object
+      description: |-
+        Серіалізатор для активностей.
+
+        **Валідація при створенні:**
+        - Sales Rep не може передавати `assigned_to` → 400
+        - `deal` повинен належати `assigned_to` або поточному користувачеві → 400
+        - `due_date` повинен бути більше ніж 5 хвилин від поточного часу → 400
+
+        **Валідація при оновленні:**
+        - `deal`, `assigned_to`, `activity_type` — не можуть бути змінені після створення
+        - Для завершеної активності (`completed_at` не None) можна змінювати тільки `outcome` → 400
+
+        **Read-only поля:** `id`, `contact`, `created_at`, `completed_at`, `notification`
       properties:
         id:
           type: string
@@ -2527,6 +4546,10 @@ components:
       - title
     ActivityScript:
       type: object
+      description: |-
+        Серіалізатор для скриптів активностей.
+
+        **Read-only поля:** `id`, `created_by`, `activities`
       properties:
         id:
           type: string
@@ -2588,6 +4611,9 @@ components:
         * `other` - Other
     Archive:
       type: object
+      description: |-
+        Серіалізатор для архівів.
+        Всі поля read-only — архів керується через ArchiveViewSet.
       properties:
         id:
           type: string
@@ -2652,6 +4678,10 @@ components:
         * `product_deleted` - Product deleted
     Company:
       type: object
+      description: |-
+        Серіалізатор для компаній.
+
+        **Read-only поля:** `id`, `created_at`, `contacts`, `created_by`, `deals`
       properties:
         id:
           type: string
@@ -2729,6 +4759,10 @@ components:
       - name
     Contact:
       type: object
+      description: |-
+        Серіалізатор для контактів.
+
+        **Read-only поля:** `id`, `created_at`, `created_by`, `activities`, `deals`, 'notes'
       properties:
         id:
           type: string
@@ -2801,6 +4835,9 @@ components:
             type: string
             format: uuid
           readOnly: true
+        notes:
+          type: string
+          readOnly: true
       required:
       - activities
       - created_at
@@ -2810,6 +4847,7 @@ components:
       - id
       - last_name
       - lead_source
+      - notes
     ContactStatusEnum:
       enum:
       - lead
@@ -2854,6 +4892,25 @@ components:
       - password
     Deal:
       type: object
+      description: |-
+        Серіалізатор для угод.
+
+        **Валідація при створенні:**
+        - Sales Rep може створювати угоди тільки для своїх pipeline → 400
+        - Manager може створювати угоди тільки для pipeline своєї команди → 400
+
+        **Валідація при оновленні:**
+        - `contact` — не може бути змінений після створення
+        - `assigned_to` і `pipeline` не можна змінювати одночасно якщо вони не збігаються → 400
+        - Sales Rep не може змінювати `assigned_to` → 400
+        - Manager може призначати угоди тільки членам своєї команди → 403
+        - Новий `assigned_to` повинен мати активну pipeline для того самого продукту → 400
+        - Sales Rep може переносити угоду тільки у свою pipeline → 403
+        - Manager може переносити угоду тільки у pipeline своєї команди → 403
+        - Нова pipeline повинна відповідати за той самий продукт → 400
+        - Нова pipeline не може бути архівованою → 400
+
+        **Read-only поля:** `id`, `created_at`, `product`, `stage`, `status`, `closed_at`, `activities`, `notes`
       properties:
         id:
           type: string
@@ -2917,6 +4974,9 @@ components:
             type: string
             format: uuid
           readOnly: true
+        notes:
+          type: string
+          readOnly: true
       required:
       - activities
       - amount
@@ -2925,6 +4985,7 @@ components:
       - created_at
       - id
       - name
+      - notes
       - pipeline
       - product
       - stage
@@ -2961,8 +5022,52 @@ components:
         * `website` - Website
         * `cold_call` - Cold Call
         * `organic_search` - Organic Search
+    Note:
+      type: object
+      description: |-
+        Серіалізатор для нотаток.
+
+        **Валідація при створенні:**
+        - `deal` повинен належати поточному користувачеві → 400
+
+        **Read-only поля:** `id`, `created_by`, `created_at`
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 255
+        text:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        created_by:
+          type: string
+          format: uuid
+          readOnly: true
+        contact:
+          type: string
+          format: uuid
+          nullable: true
+        deal:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - created_at
+      - created_by
+      - id
+      - title
     Notification:
       type: object
+      description: |-
+        Серіалізатор для сповіщень.
+        Всі поля read-only — сповіщення створюються і керуються системою автоматично.
       properties:
         id:
           type: string
@@ -2999,6 +5104,19 @@ components:
       - sent_at
     PatchedActivity:
       type: object
+      description: |-
+        Серіалізатор для активностей.
+
+        **Валідація при створенні:**
+        - Sales Rep не може передавати `assigned_to` → 400
+        - `deal` повинен належати `assigned_to` або поточному користувачеві → 400
+        - `due_date` повинен бути більше ніж 5 хвилин від поточного часу → 400
+
+        **Валідація при оновленні:**
+        - `deal`, `assigned_to`, `activity_type` — не можуть бути змінені після створення
+        - Для завершеної активності (`completed_at` не None) можна змінювати тільки `outcome` → 400
+
+        **Read-only поля:** `id`, `contact`, `created_at`, `completed_at`, `notification`
       properties:
         id:
           type: string
@@ -3048,6 +5166,10 @@ components:
           readOnly: true
     PatchedActivityScript:
       type: object
+      description: |-
+        Серіалізатор для скриптів активностей.
+
+        **Read-only поля:** `id`, `created_by`, `activities`
       properties:
         id:
           type: string
@@ -3084,6 +5206,10 @@ components:
           readOnly: true
     PatchedCompany:
       type: object
+      description: |-
+        Серіалізатор для компаній.
+
+        **Read-only поля:** `id`, `created_at`, `contacts`, `created_by`, `deals`
       properties:
         id:
           type: string
@@ -3154,6 +5280,10 @@ components:
           readOnly: true
     PatchedContact:
       type: object
+      description: |-
+        Серіалізатор для контактів.
+
+        **Read-only поля:** `id`, `created_at`, `created_by`, `activities`, `deals`, 'notes'
       properties:
         id:
           type: string
@@ -3226,8 +5356,30 @@ components:
             type: string
             format: uuid
           readOnly: true
+        notes:
+          type: string
+          readOnly: true
     PatchedDeal:
       type: object
+      description: |-
+        Серіалізатор для угод.
+
+        **Валідація при створенні:**
+        - Sales Rep може створювати угоди тільки для своїх pipeline → 400
+        - Manager може створювати угоди тільки для pipeline своєї команди → 400
+
+        **Валідація при оновленні:**
+        - `contact` — не може бути змінений після створення
+        - `assigned_to` і `pipeline` не можна змінювати одночасно якщо вони не збігаються → 400
+        - Sales Rep не може змінювати `assigned_to` → 400
+        - Manager може призначати угоди тільки членам своєї команди → 403
+        - Новий `assigned_to` повинен мати активну pipeline для того самого продукту → 400
+        - Sales Rep може переносити угоду тільки у свою pipeline → 403
+        - Manager може переносити угоду тільки у pipeline своєї команди → 403
+        - Нова pipeline повинна відповідати за той самий продукт → 400
+        - Нова pipeline не може бути архівованою → 400
+
+        **Read-only поля:** `id`, `created_at`, `product`, `stage`, `status`, `closed_at`, `activities`, `notes`
       properties:
         id:
           type: string
@@ -3291,8 +5443,50 @@ components:
             type: string
             format: uuid
           readOnly: true
+        notes:
+          type: string
+          readOnly: true
+    PatchedNote:
+      type: object
+      description: |-
+        Серіалізатор для нотаток.
+
+        **Валідація при створенні:**
+        - `deal` повинен належати поточному користувачеві → 400
+
+        **Read-only поля:** `id`, `created_by`, `created_at`
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 255
+        text:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        created_by:
+          type: string
+          format: uuid
+          readOnly: true
+        contact:
+          type: string
+          format: uuid
+          nullable: true
+        deal:
+          type: string
+          format: uuid
+          nullable: true
     PatchedNotification:
       type: object
+      description: |-
+        Серіалізатор для сповіщень.
+        Всі поля read-only — сповіщення створюються і керуються системою автоматично.
       properties:
         id:
           type: string
@@ -3322,6 +5516,15 @@ components:
           readOnly: true
     PatchedPipeline:
       type: object
+      description: |-
+        Серіалізатор для pipeline.
+
+        **Валідація:**
+        - `product` — обов'язкове при створенні, не може бути змінене після створення
+        - Sales Rep не може встановлювати або змінювати `assigned_to` → 403
+        - Manager може призначати pipeline тільки членам своєї команди → 403
+
+        **Read-only поля:** `id`, `created_at`, `deals`
       properties:
         id:
           type: string
@@ -3350,6 +5553,11 @@ components:
           readOnly: true
     PatchedProduct:
       type: object
+      description: |-
+        Серіалізатор для продуктів.
+
+        **Примітка:** Sales Rep не бачить поле `teams`.
+        **Read-only поля:** `id`, `teams`
       properties:
         id:
           type: string
@@ -3428,6 +5636,15 @@ components:
           nullable: true
     Pipeline:
       type: object
+      description: |-
+        Серіалізатор для pipeline.
+
+        **Валідація:**
+        - `product` — обов'язкове при створенні, не може бути змінене після створення
+        - Sales Rep не може встановлювати або змінювати `assigned_to` → 403
+        - Manager може призначати pipeline тільки членам своєї команди → 403
+
+        **Read-only поля:** `id`, `created_at`, `deals`
       properties:
         id:
           type: string
@@ -3461,6 +5678,11 @@ components:
       - name
     Product:
       type: object
+      description: |-
+        Серіалізатор для продуктів.
+
+        **Примітка:** Sales Rep не бачить поле `teams`.
+        **Read-only поля:** `id`, `teams`
       properties:
         id:
           type: string

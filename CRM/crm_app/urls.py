@@ -16,6 +16,7 @@ from .views import (
     DealReportView,
     ActivityReportView,
     ArchiveViewSet,
+    NoteViewSet,
 )
 
 router = DefaultRouter()
@@ -28,6 +29,7 @@ router.register('activities', ActivityViewSet, basename='activities')
 router.register('notifications', NotificationViewSet, basename='notifications')
 router.register('activity-scripts', ActivityScriptViewSet, basename='activity-scripts')
 router.register('archive', ArchiveViewSet, basename='archive')
+router.register('notes', NoteViewSet, basename='notes')
 
 urlpatterns = [
     path("contacts-import/", ContactImportView.as_view()),

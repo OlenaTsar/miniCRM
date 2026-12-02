@@ -1,5 +1,5 @@
 import django_filters
-from .models import Company, Contact, Deal, Activity, ActivityScript, Archive
+from .models import Company, Contact, Deal, Activity, ActivityScript, Archive, Note
 
 
 class ContactFilter(django_filters.FilterSet):
@@ -99,4 +99,18 @@ class ArchiveFilter(django_filters.FilterSet):
             'has_pipelines',
             'has_deals',
             'has_activities',
+        ]
+
+
+class NoteFilter(django_filters.FilterSet):
+
+    # фільтр для діапазону дат (created_at_after= created_at_before=)
+    created_at = django_filters.DateFromToRangeFilter(field_name="created_at")
+
+    class Meta:
+        model = Note
+        fields = [
+            'created_at',
+            'deal',
+            'contact',
         ]

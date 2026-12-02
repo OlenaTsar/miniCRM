@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "django_celery_beat",
     "django_filters",
     "drf_spectacular",  # документація
+    'drf_spectacular_sidecar',
 ]
 
 MIDDLEWARE = [
@@ -185,3 +186,8 @@ CELERY_TIMEZONE = "Europe/Kyiv"
 # Media files
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+# Для документації REDOC
+SPECTACULAR_SETTINGS = {
+    'REDOC_DIST': 'SIDECAR',
+}

@@ -17,6 +17,7 @@ from .models import (
     Notification,
     ActivityScript,
     Archive,
+    Note,
 )
 from auth_app.models import UserRole
 
@@ -56,7 +57,7 @@ class ContactSerializer(serializers.ModelSerializer):
     """
         Серіалізатор для контактів.
 
-        **Read-only поля:** `id`, `created_at`, `created_by`, `activities`, `deals`
+        **Read-only поля:** `id`, `created_at`, `created_by`, `activities`, `deals`, 'notes'
         """
     class Meta:
         model = Contact
@@ -76,6 +77,7 @@ class ContactSerializer(serializers.ModelSerializer):
             'created_by',
             'activities',
             'deals',
+            'notes',
         ]
         read_only_fields = [
             'id',
@@ -83,7 +85,15 @@ class ContactSerializer(serializers.ModelSerializer):
             'created_by',
             'activities',
             'deals',
+            'notes',
         ]
+
+    # для того, щоб користувач бачив лише свої нотатки
+    notes = serializers.SerializerMethodField()
+
+    def get_notes(self, obj):
+        user = self.context["request"].user
+        return obj.notes.filter(created_by=user).values_list("id", flat=True)
 
 
 class ProductSerializer(serializers.ModelSerializer):
@@ -189,7 +199,7 @@ class DealSerializer(serializers.ModelSerializer):
         - Нова pipeline повинна відповідати за той самий продукт → 400
         - Нова pipeline не може бути архівованою → 400
 
-        **Read-only поля:** `id`, `created_at`, `product`, `stage`, `status`, `closed_at`, `activities`
+        **Read-only поля:** `id`, `created_at`, `product`, `stage`, `status`, `closed_at`, `activities`, `notes`
         """
     class Meta:
         model = Deal
@@ -210,6 +220,7 @@ class DealSerializer(serializers.ModelSerializer):
             'company',
             'assigned_to',
             'activities',
+            'notes',
         ]
         read_only_fields = [
             'id',
@@ -219,6 +230,7 @@ class DealSerializer(serializers.ModelSerializer):
             'status',
             'closed_at',
             'activities',
+            'notes',
         ]
 
     def get_fields(self):
@@ -304,6 +316,13 @@ class DealSerializer(serializers.ModelSerializer):
                 )
 
         return attrs
+
+    # для того, щоб користувач бачив лише свої нотатки
+    notes = serializers.SerializerMethodField()
+
+    def get_notes(self, obj):
+        user = self.context["request"].user
+        return obj.notes.filter(created_by=user).values_list("id", flat=True)
 
 
 class ChangeStageSerializer(serializers.Serializer):
@@ -510,3 +529,42 @@ class ArchiveSerializer(serializers.ModelSerializer):
             "pipelines",
         ]
         read_only_fields = fields
+
+
+class NoteSerializer(serializers.ModelSerializer):
+    """
+        Серіалізатор для нотаток.
+
+        **Валідація при створенні:**
+        - `deal` повинен належати поточному користувачеві → 400
+
+        **Read-only поля:** `id`, `created_by`, `created_at`
+        """
+    class Meta:
+        model = Note
+        fields = [
+            'id',
+            'title',
+            'text',
+            'created_at',
+            'created_by',
+            'contact',
+            'deal',
+        ]
+        read_only_fields = [
+            'id',
+            'created_by',
+            'created_at',
+        ]
+
+    def validate(self, attrs):
+        # перевірка чи deal належить користувачеві, який створює або змінює нотатку
+        user = self.context["request"].user
+        deal = attrs.get("deal")
+
+        if deal and deal.assigned_to != user:
+            raise serializers.ValidationError(
+                {"deal": f"Deal must be assigned to you."}
+            )
+
+        return attrs

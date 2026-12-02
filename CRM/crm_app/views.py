@@ -29,6 +29,7 @@ from .models import (
     Notification,
     ActivityScript,
     Archive,
+    Note,
 )
 from .serializers import (
     CompanySerializer,
@@ -43,8 +44,17 @@ from .serializers import (
     NotificationSerializer,
     ActivityScriptSerializer,
     ArchiveSerializer,
+    NoteSerializer,
 )
-from .filters import ContactFilter, CompanyFilter, DealFilter, ActivityFilter, ActivityScriptFilter, ArchiveFilter
+from .filters import (
+    ContactFilter,
+    CompanyFilter,
+    DealFilter,
+    ActivityFilter,
+    ActivityScriptFilter,
+    ArchiveFilter,
+    NoteFilter,
+)
 from .resources import ContactResource, ContactReportResource, DealReportResource, ActivityReportResource
 from .tasks import send_data_archiving_notification
 
@@ -1373,3 +1383,56 @@ class ArchiveViewSet(
                 activity.save()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class NoteViewSet(ModelViewSet):
+    """
+        Управління нотатками.
+
+        **Доступ:** тільки власні нотатки поточного користувача.
+
+        **Фільтрація:**
+        - `deal` — фільтр за угодою
+        - `contact` — фільтр за контактом
+        - `created_at` — фільтр за часом створення
+
+        **Пошук:** `?search=<title>`, `?search=<deal>`, `?search=<contact>`
+
+        **Сортування:** `?ordering=title`, `?ordering=created_at`
+
+        **Створення:**
+        - `created_by` встановлюється автоматично як поточний користувач
+        - якщо вказано 'deal', але не вказано 'contact', то 'contact' автоматично заповнюється значенням 'deal.contact'
+        """
+    serializer_class = NoteSerializer
+    permission_classes = [IsSalesRep]
+
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
+    filterset_class = NoteFilter
+    search_fields = [
+        "title",
+        'deal',
+        'contact',
+    ]
+    # sorting
+    ordering_fields = [
+        "title",
+        "created_at",
+    ]
+
+    def get_queryset(self):
+        user = self.request.user
+        return Note.objects.filter(created_by=user)
+
+    def perform_create(self, serializer):
+        # заповнення поля contact, відповідно до deal, якщо передано deal але не передано contact
+        deal = serializer.validated_data.get('deal')
+        contact = serializer.validated_data.get('contact')
+
+        if deal and not contact:
+            contact = deal.contact
+
+        serializer.save(
+            created_by=self.request.user,
+            contact=contact,
+        )
