@@ -1,9 +1,7 @@
 # Mini CRM
 
-A RESTful CRM API built with Django REST Framework.
-
-Lightweight CRM system for small businesses and sales teams. Track clients, deals, 
-activities and analyze your sales pipeline — all in one place.
+Lightweight CRM REST API for small businesses and sales teams, built with Django REST Framework.
+Track clients, deals, activities and analyze your sales pipeline — all in one place.
 
 ## Features
 
@@ -30,6 +28,10 @@ activities and analyze your sales pipeline — all in one place.
 - **Lead sources** — track where contacts come from (Instagram, Facebook, Google Ads, LinkedIn, Referral, etc.)
 - **Company linking** — associate contacts with companies
 - **CSV import/export** — bulk upload contacts via CSV; export contacts and companies to CSV or Excel
+
+### Notes
+- **Notes** — create notes and link them to deals and contacts
+- **Private by design** — each user sees and manages only their own notes
 
 ### Archive
 - **Manual archiving** — manually archive deals, pipelines and activities
@@ -81,6 +83,9 @@ Analytics scope depends on role: Admin sees company-wide data and per-team/per-u
 - **Database:** PostgreSQL
 - **Authentication:** JWT (djangorestframework-simplejwt)
 - **Task Queue:** Celery + Redis
+- **Filtering:** django-filter (filtering, search and ordering for list endpoints)
+- **Import/Export:** django-import-export (CSV/Excel import, export and reports)
+- **Testing:** pytest
 - **Documentation:** drf-spectacular (Swagger UI / ReDoc)
 
 ---
@@ -133,17 +138,17 @@ python manage.py runserver
 
 ## Environment Variables
 
-| Variable | Description | Example                     |
-|---|---|-----------------------------|
-| `SECRET_KEY` | Django secret key | `your-secret-key`           |
-| `DEBUG` | Debug mode | `True`                      |
-| `DB_NAME` | Database name | `minicrm`                   |
-| `DB_USER` | Database user | `postgres`                  |
-| `DB_PASSWORD` | Database password | `password`                  |
-| `DB_HOST` | Database host | `localhost`                 |
-| `DB_PORT` | Database port | `5432`                      |
-| `JWT_ACCESS_LIFETIME` | JWT access token lifetime in minutes | `30`                        |
-| `FRONTEND_URL` | Frontend URL for email links | `http://localhost:3000`     |
+| Variable | Description | Example                 |
+|---|---|-------------------------|
+| `SECRET_KEY` | Django secret key | `your-secret-key`       |
+| `DEBUG` | Debug mode | `True`                  |
+| `DB_NAME` | Database name | `minicrm`               |
+| `DB_USER` | Database user | `postgres`              |
+| `DB_PASSWORD` | Database password | `password`              |
+| `DB_HOST` | Database host | `localhost`             |
+| `DB_PORT` | Database port | `5432`                  |
+| `JWT_ACCESS_LIFETIME` | JWT access token lifetime in minutes | `30`                    |
+| `FRONTEND_URL` | Frontend URL for email links | `http://localhost:8000` |
 
 ---
 
@@ -292,6 +297,15 @@ pytest --cov=. --cov-report=term-missing
 | PATCH | `/api/activity-scripts/{id}/` | ✅ | ✅ own team | ✅ own |
 | DELETE | `/api/activity-scripts/{id}/` | ✅ | ✅ own team | ✅ own |
 
+### Notes
+| Method | Endpoint | Admin | Manager | Sales Rep |
+|---|---|---|---|---|
+| GET | `/api/notes/` | ✅ own | ✅ own | ✅ own |
+| POST | `/api/notes/` | ✅ own | ✅ own | ✅ own |
+| GET | `/api/notes/{id}/` | ✅ own | ✅ own | ✅ own |
+| PATCH | `/api/notes/{id}/` | ✅ own | ✅ own | ✅ own |
+| DELETE | `/api/notes/{id}/` | ✅ own | ✅ own | ✅ own |
+
 ### Analytics
 | Method | Endpoint | Admin | Manager | Sales Rep |
 |---|---|---|---|---|
@@ -323,12 +337,6 @@ pytest --cov=. --cov-report=term-missing
 | GET | `/api/archive/{id}/` | ✅ | ✅ own team | ✅ own |
 | DELETE | `/api/archive/{id}/` | ✅ | ✅ own team | ✅ own |
 | POST | `/api/archive/unarchive/` | ✅ | ✅ own team | ✅ own |
-
-### API Documentation
-| Endpoint | Description |
-|---|---|
-| `/api/docs/` | Swagger UI — interactive API documentation |
-| `/api/redoc/` | ReDoc — API reference |
 
 
 ## User Roles
