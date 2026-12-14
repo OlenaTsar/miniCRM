@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'auth_app',
     'users_app',
     'analytics_app',
+    'ai_assistant_app',
     'rest_framework',
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",  # logout

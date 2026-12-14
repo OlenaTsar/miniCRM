@@ -27,6 +27,7 @@ urlpatterns = [
     path("api/", include("users_app.urls")),
     path("api/", include("crm_app.urls")),
     path("api/analytics/", include("analytics_app.urls")),
+    path("api/ai-assistant/", include("ai_assistant_app.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 # для документації

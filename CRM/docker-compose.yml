@@ -1,0 +1,15 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: rag-db-crm-agent
+    environment:
+      POSTGRES_USER: ${RAG_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${RAG_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${RAG_POSTGRES_DB}
+    ports:
+      - "${RAG_POSTGRES_PORT}:5432"
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+
+volumes:
+  pgvector_data:
