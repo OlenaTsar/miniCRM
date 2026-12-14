@@ -33,6 +33,40 @@ Track clients, deals, activities and analyze your sales pipeline — all in one 
 - **Notes** — create notes and link them to deals and contacts
 - **Private by design** — each user sees and manages only their own notes
 
+### AI Assistant
+An in-app assistant that helps users search, analyze, create and delete CRM data using natural language.
+
+- **Access:** Admin, Manager and Sales Rep (`POST /api/ai-assistant/` only)
+- **Data scope:** contacts, the user's own deals, activities linked to those deals, and the user's own notes
+- **Built with:** Anthropic API (`claude-haiku-5-5`) and Voyage AI embeddings (`voyage-4`)
+
+**Technical highlights:**
+
+1. **LLM via API**
+   - token usage and cost tracking
+   - API error handling
+   - validation of model responses
+
+2. **Structured output and tool calling**
+   - Pydantic models for responses, with JSON Schema generated via `model_json_schema()`
+   - `tool_use` → `tool_result` loop, `tool_choice`, `is_error` handling
+   - iteration limit for the loop
+   - tools split into read-only and mutating
+   - paginated tool responses
+
+3. **RAG**
+   - Voyage AI embeddings
+   - text chunking
+   - vector search with PostgreSQL + pgvector
+
+4. **Agent loop**
+   - budget-limited agent loop
+   - tools, safety rules, context management and caching
+
+5. **Conversation with memory**
+   - only the last 8 turns are sent to the model
+   - full conversation history is stored in the database
+
 ### Archive
 - **Manual archiving** — manually archive deals, pipelines and activities
 - **Automatic archiving** triggered by:
@@ -82,6 +116,8 @@ Analytics scope depends on role: Admin sees company-wide data and per-team/per-u
 - **Backend:** Django, Django REST Framework
 - **Database:** PostgreSQL
 - **Authentication:** JWT (djangorestframework-simplejwt)
+- **AI:** Anthropic API (claude-haiku-5-5), Voyage AI (voyage-4), Pydantic
+- **Vector DB:** PostgreSQL + pgvector (Docker)
 - **Task Queue:** Celery + Redis
 - **Filtering:** django-filter (filtering, search and ordering for list endpoints)
 - **Import/Export:** django-import-export (CSV/Excel import, export and reports)
@@ -97,7 +133,7 @@ Analytics scope depends on role: Admin sees company-wide data and per-team/per-u
 - Python 3.12+
 - PostgreSQL
 - Redis
-- Docker (optional)
+- Docker
 
 ### Installation
 
@@ -149,6 +185,13 @@ python manage.py runserver
 | `DB_PORT` | Database port | `5432`                  |
 | `JWT_ACCESS_LIFETIME` | JWT access token lifetime in minutes | `30`                    |
 | `FRONTEND_URL` | Frontend URL for email links | `http://localhost:8000` |
+| `ANTHROPIC_API_KEY` | Anthropic API key | `sk-ant-...` |
+| `VOYAGE_API_KEY` | Voyage AI API key | `pa-...` |
+| `DATABASE_URL` | Connection URL of the RAG database | `postgresql://user:password@localhost:5432/rag` |
+| `RAG_POSTGRES_USER` | RAG database user | `postgres` |
+| `RAG_POSTGRES_PASSWORD` | RAG database password | `password` |
+| `RAG_POSTGRES_DB` | RAG database name | `rag` |
+| `RAG_POSTGRES_PORT` | RAG database port | `5433` |
 
 ---
 
@@ -166,6 +209,12 @@ celery -A CRM beat --loglevel=info --scheduler django_celery_beat.schedulers:Dat
 
 # Redis (via Docker)
 docker run -d -p 6379:6379 redis:alpine
+
+# AI assistant: start Postgres with pgvector
+docker compose up -d
+
+# enable the pgvector extension (run once)
+docker compose exec db psql -U ${RAG_POSTGRES_USER} -d ${RAG_POSTGRES_DB} -c "CREATE EXTENSION IF NOT EXISTS vector;"
 ```
 
 ---
@@ -301,10 +350,15 @@ pytest --cov=. --cov-report=term-missing
 | Method | Endpoint | Admin | Manager | Sales Rep |
 |---|---|---|---|---|
 | GET | `/api/notes/` | ✅ own | ✅ own | ✅ own |
-| POST | `/api/notes/` | ✅ own | ✅ own | ✅ own |
+| POST | `/api/notes/` | ✅ | ✅ | ✅  |
 | GET | `/api/notes/{id}/` | ✅ own | ✅ own | ✅ own |
 | PATCH | `/api/notes/{id}/` | ✅ own | ✅ own | ✅ own |
 | DELETE | `/api/notes/{id}/` | ✅ own | ✅ own | ✅ own |
+
+### AI Assistant
+| Method | Endpoint | Admin | Manager | Sales Rep |
+|---|---|---|---|---|
+| POST | `/api/ai-assistant/` | ✅ | ✅ | ✅ |
 
 ### Analytics
 | Method | Endpoint | Admin | Manager | Sales Rep |

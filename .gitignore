@@ -17,3 +17,7 @@ media/
 
 # Environment variables
 .env
+
+# ai assistant
+.cache/
+logging*/
