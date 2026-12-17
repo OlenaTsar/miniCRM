@@ -66,7 +66,7 @@ def get_response_text(res) -> str:
     )
 
 
-def send_message(messages_history):
+def send_message(messages_history, system_text=None):
     logger.info(f'User: {messages_history[-1]["content"]}')
     client = anthropic.Anthropic(timeout=30.0, max_retries=2)
 
@@ -74,8 +74,8 @@ def send_message(messages_history):
         response = client.messages.create(
             model=AnthropicSettings.MODEL,
             max_tokens=AnthropicSettings.MAX_TOKENS,
-            system=AnthropicSettings.SYSTEM,
-            tools=TOOLS,
+            system=system_text if system_text else AnthropicSettings.SYSTEM,
+            tools=TOOLS if system_text is None else [],
             messages=messages_history,
             tool_choice=AnthropicSettings.TOOL_CHOICE,
         )
@@ -109,17 +109,76 @@ def serialize_content(content) -> list[dict]:
     return [block.model_dump(exclude_none=True) for block in content]
 
 
-def trim_history(messages: list[dict],
-                 keep_turns: int = AnthropicSettings.MAX_TURNS_IN_CONTEXT) -> list[dict]:
+def strip_thinking(messages: list[dict]) -> list[dict]:
+    cleaned = []
+    for m in messages:
+        if m["role"] == "assistant" and isinstance(m["content"], list):
+            content = [b for b in m["content"] if b.get("type") not in {"thinking", "redacted_thinking"}]
+            if not content:        # повідомлення, що складалось лише з міркування
+                continue
+            cleaned.append({**m, "content": content})
+        else:
+            cleaned.append(m)
+    return cleaned
+
+
+def summary_history(messages: list[dict]):
     """
-    Обрізання історії повідомлень.
+    Підсумовування історії повідомлень, якщо кількість ходів перевищує MAX_TURNS_IN_CONTEXT.
     Хід починається зі звичайного текстового повідомлення користувача.
     """
     starts = [i for i, m in enumerate(messages)
               if m["role"] == "user" and isinstance(m["content"], str)]
-    if len(starts) <= keep_turns:
-        return messages
-    return messages[starts[-keep_turns]:]
+    if len(starts) <= AnthropicSettings.MAX_TURNS_IN_CONTEXT:
+        return {
+            "messages": messages,
+            "input_tokens": 0,
+            "output_tokens": 0,
+        }
+
+    # зберігаємо останній хід
+    last_turn_messages = messages[starts[-1]:]
+    messages = messages[:starts[-1]]
+    messages = strip_thinking(messages)
+
+    messages.append({"role": "user", "content": "Зроби підсумок усіх попередніх повідомлень"})
+
+    logger.info("Summary history")
+    response = send_message(messages, AnthropicSettings.SUMMARY_HISTORY_SYSTEM)
+
+    if not response:
+        logger.error("Summary history: error")
+        return
+
+    # валідація відповіді
+
+    response_validate_error = validate_response(response)
+
+    if response_validate_error or response.stop_reason == "tool_use":
+        logger.warning(f"Summary history: Invalid response")
+        return
+
+    # обробка відповіді
+    res_messages = messages[-1:]
+    res_messages.append({"role": "assistant", "content": serialize_content(response.content)})
+    res_messages = strip_thinking(res_messages)
+    res_messages.extend(last_turn_messages)
+
+    # підрахунок токенів
+
+    input_tokens = response.usage.input_tokens
+    output_tokens = response.usage.output_tokens
+    cost = (input_tokens * AnthropicSettings.PRICE_IN + output_tokens * AnthropicSettings.PRICE_OUT) / 1_000_000
+
+    logger.info(f"Summary history: input tokens: {input_tokens}")
+    logger.info(f"Summary history: output tokens: {output_tokens}")
+    logger.info(f"Summary history: cost (Anthropic): {cost}")
+
+    return {
+        "messages": res_messages,
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+    }
 
 
 def run_agent(user, message: str, history: list[dict] | None = None) -> dict | None:
@@ -139,6 +198,14 @@ def run_agent(user, message: str, history: list[dict] | None = None) -> dict | N
     total_input_tokens = total_output_tokens = 0
     total_cost = 0.0
 
+    summary_res = summary_history(messages_history)
+    if not summary_res:
+        return
+
+    total_input_tokens += summary_res["input_tokens"]
+    total_output_tokens += summary_res["output_tokens"]
+    messages_history = summary_res["messages"]
+
     time_started = time.monotonic()
 
     for i in range(BudgetAnthropic.max_steps):
@@ -146,7 +213,7 @@ def run_agent(user, message: str, history: list[dict] | None = None) -> dict | N
             logger.warning("Budget: timeout")
             return None
 
-        response = send_message(trim_history(messages_history))
+        response = send_message(messages_history)
 
         if not response:
             # якщо виникла помилка при запиті

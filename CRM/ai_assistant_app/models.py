@@ -20,9 +20,3 @@ class Conversation(models.Model):
 
     class Meta:
         indexes = [models.Index(fields=["user", "-updated_at"])]
-
-    @property
-    def turns(self) -> int:
-        """Кількість ходів = кількість звичайних текстових повідомлень користувача."""
-        return sum(1 for m in self.messages
-                   if m["role"] == "user" and isinstance(m["content"], str))

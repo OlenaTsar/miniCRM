@@ -14,8 +14,6 @@ from .models import Conversation
 
 logger = logging.getLogger('Agent')
 
-MAX_TURNS_PER_CONVERSATION = 30
-
 
 class AIAssistantView(APIView):
     permission_classes = [IsSalesRep]
@@ -31,10 +29,6 @@ class AIAssistantView(APIView):
             conversation = get_object_or_404(Conversation, id=conversation_id, user=request.user)
         else:
             conversation = Conversation(user=request.user)   # зберігаємо лише після успішного ходу
-
-        if conversation.turns >= MAX_TURNS_PER_CONVERSATION:
-            return Response({"error": "Діалог надто довгий. Почніть новий."},
-                            status=status.HTTP_409_CONFLICT)
 
         try:
             response_data = run_agent(request.user, text, history=conversation.messages)
