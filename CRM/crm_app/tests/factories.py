@@ -19,6 +19,7 @@ from crm_app.models import (
     PipelineStage,
     Archive,
     ArchivingType,
+    Note,
 )
 from auth_app.tests.factories import UserFactory
 
@@ -126,3 +127,15 @@ class ArchiveFactory(DjangoModelFactory):
     archiving_type = ArchivingType.MANUAL
 
     archived_by = factory.SubFactory(UserFactory)
+
+
+class NoteFactory(DjangoModelFactory):
+    class Meta:
+        model = Note
+
+    title = factory.Sequence(lambda n: f"Note {n}")
+    text = factory.Faker("sentence")
+
+    deal = factory.SubFactory(DealFactory)
+    contact = factory.LazyAttribute(lambda obj: obj.deal.contact)
+    created_by = factory.LazyAttribute(lambda obj: obj.deal.assigned_to)

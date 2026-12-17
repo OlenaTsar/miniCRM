@@ -518,7 +518,8 @@ class DealViewSet(ModelViewSet):
 
         if deal.stage == new_stage:
             # якщо stage не змінився - не буде внесено змін до бд і не спрацює signal log_stage_change
-            return Response(DealSerializer(deal).data)
+            serializer = self.get_serializer(deal)
+            return Response(serializer.data)
 
         deal.stage = new_stage
 
@@ -538,7 +539,8 @@ class DealViewSet(ModelViewSet):
         deal.save()
 
         # повертає оновлений об'єкт
-        return Response(DealSerializer(deal).data)
+        serializer = self.get_serializer(deal)
+        return Response(serializer.data)
 
     @action(detail=True, methods=["post"], url_path="hold")
     def hold(self, request, pk=None):
@@ -593,7 +595,8 @@ class DealViewSet(ModelViewSet):
         deal.save()
 
         # повертає оновлений об'єкт
-        return Response(DealSerializer(deal).data)
+        serializer = self.get_serializer(deal)
+        return Response(serializer.data)
 
     @action(detail=True, methods=["get"], url_path="stage-history")
     def stage_history(self, request, pk=None):
