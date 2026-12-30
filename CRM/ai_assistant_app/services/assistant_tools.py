@@ -9,7 +9,7 @@ from auth_app.models import UserRole
 from crm_app.models import (Contact, ContactStatus, LeadSource, Deal, PipelineStage, DealStatus, Activity, ActivityType,
                             Note, ActivityScript)
 
-from .main_rag import get_notes
+from .main_rag import get_notes, get_deals, get_activities
 
 # кількість елементів на одній сторінці (пагінація)
 PAGE_SIZE = 10
@@ -85,6 +85,11 @@ class FindDealsArgs(BaseModel):
     product__name: str | None = Field(default=None, description="Назва продукту угоди")
     contact: str = Field(default=None, description="ID контакту угоди")
     archived__isnull: bool = Field(default=True, description="Якщо угода заархівована передати False, якщо ні - True")
+    query: str = Field(
+        default=None,
+        description="Запит, що уточнює, які саме угоди шукаємо. Запит може стосуватися назви угоди, продукту, клієнта. "
+                    "Наприклад, 'автоматизація продажів', 'облік заявок агенції', 'комунікація з пацієнтами'"
+    )
     offset: int = Field(default=0, ge=0, description="Скільки записів пропустити (пагінація). "
                                                      "Для наступної сторінки бери next_offset з попередньої відповіді")
 
@@ -109,6 +114,11 @@ class FindActivitiesArgs(BaseModel):
     script__isnull: bool = Field(default=None, description="Якщо активність має скрипт передати False, якщо ні - True")
     archived__isnull: bool = Field(default=True,
                                    description="Якщо активність заархівована передати False, якщо ні - True")
+    query: str = Field(
+        default=None,
+        description="Запит, що уточнює, які саме активності шукаємо. Запит може стосуватися назви активності, опису, "
+                    "результату виконання. Наприклад, 'уточнення потреб замовника', 'затвердження нового б'юджету'."
+    )
     offset: int = Field(default=0, ge=0, description="Скільки записів пропустити (пагінація). "
                                                      "Для наступної сторінки бери next_offset з попередньої відповіді")
 
@@ -182,6 +192,8 @@ TOOLS = [
         "description": "Знаходить угоди в CRM за переданими полями. "
                        "Можна передавати значення поля або None, для пошуку угод, в яких відсутнє задане поле."
                        "Якщо вказати deal_id - шукає лише за ним. Якщо поля не задані - повертає усі угоди. "
+                       "Якщо вказати query - повертає угоди, що відповідають запиту query (максимум 5 угод)."
+                       "Наприклад, запит: 'автоматизація нових звернень' поверне угоди, які стосуються автоматизації."
                        "Повертає не більше 10 угод за виклик, відсортованих за датою створення (спочатку новіші). "
                        "Поле total містить загальну кількість знайдених, has_more показує, чи є ще записи. "
                        "Якщо has_more=true, список неповний: повідом про це користувачу. "
@@ -194,7 +206,9 @@ TOOLS = [
         "description": "Знаходить активності (завдання) в CRM за переданими полями. "
                        "Можна передавати значення поля або None, для пошуку активностей, в яких відсутнє задане поле."
                        "Якщо вказати activity_id - шукає лише за ним. Якщо поля не задані - повертає усі активності. "
-                       "Повертає не більше 10 активностей за виклик, "
+                       "Якщо вказати query - повертає активності, що відповідають query (максимум 5 активностей)."
+                       "Наприклад, запит: 'додаткова пропозиція' поверне активності, які стосуються надсилання клієнту"
+                       "додаткової пропозиції. Повертає не більше 10 активностей за виклик, "
                        "відсортованих за датою створення (спочатку новіші). "
                        "Поле total містить загальну кількість знайдених, has_more показує, чи є ще записи. "
                        "Якщо has_more=true, список неповний: повідом про це користувачу. "
@@ -257,7 +271,7 @@ def get_visible_data(user, model):
 
 def user_confirms(message: str) -> bool:
     # отримання підтвердження від користувача на виконання дій, що змінюють дані
-    confirm = input(f'{message}? [Y/N]').upper()
+    confirm = input(f'{message}\n? [Y/N]').upper()
     if confirm == 'Y':
         return True
     elif confirm == 'N':
@@ -323,7 +337,7 @@ def find_contacts(contact_id: str = None, offset: int = 0, **kwargs) -> dict:
     }
 
 
-def find_deals(user, deal_id: str = None, offset: int = 0, **kwargs) -> dict:
+def find_deals(user, deal_id: str = None, query: str = None, offset: int = 0, **kwargs) -> dict:
     deals = get_visible_data(user, Deal)
     col_names = get_deals_fields()
 
@@ -348,6 +362,13 @@ def find_deals(user, deal_id: str = None, offset: int = 0, **kwargs) -> dict:
         page = list(qs[offset:offset + PAGE_SIZE])
     except ValidationError as e:
         raise ValueError(str(e)) from e
+
+    if query and not deal_id:
+        # отримуємо угоди (їх id), які відповідають запиту
+        res = get_deals(qs, query)
+        deals_id, all_deals_embedded = res["deals"], res["all_deals_embedded"]
+        page = qs.filter(id__in=deals_id)
+        total = page.count()
 
     res_deals = []
     for row in page:
@@ -386,6 +407,11 @@ def find_deals(user, deal_id: str = None, offset: int = 0, **kwargs) -> dict:
     else:
         info = f"Показано записи {offset + 1}-{offset + returned} із {total}: це всі результати."
 
+    if query and not deal_id and not all_deals_embedded:
+        info += (f" Для пошуку за запитом були враховані не всі угоди, результат може бути не точним "
+                 f"(пошук вийшов за рамки б'юджету)."
+                 f" Спробуй повторити запит пізніше, або вкажи більше параметрів пошуку.")
+
     return {
         "total": total,
         "returned": returned,
@@ -398,7 +424,7 @@ def find_deals(user, deal_id: str = None, offset: int = 0, **kwargs) -> dict:
     }
 
 
-def find_activities(user, activity_id: str = None, offset: int = 0, **kwargs) -> dict:
+def find_activities(user, activity_id: str = None, query: str = None, offset: int = 0, **kwargs) -> dict:
     activities = get_visible_data(user, Activity)
     col_names = get_activities_fields()
 
@@ -423,6 +449,13 @@ def find_activities(user, activity_id: str = None, offset: int = 0, **kwargs) ->
         page = list(qs[offset:offset + PAGE_SIZE])
     except ValidationError as e:
         raise ValueError(str(e)) from e
+
+    if query and not activity_id:
+        # отримуємо activities (їх id), які відповідають запиту
+        res = get_activities(qs, query)
+        activities_id, all_activities_embedded = res["activities"], res["all_activities_embedded"]
+        page = qs.filter(id__in=activities_id)
+        total = page.count()
 
     res_activities = []
     for row in page:
@@ -457,6 +490,11 @@ def find_activities(user, activity_id: str = None, offset: int = 0, **kwargs) ->
         )
     else:
         info = f"Показано записи {offset + 1}-{offset + returned} із {total}: це всі результати."
+
+    if query and not activity_id and not all_activities_embedded:
+        info += (f" Для пошуку за запитом були враховані не всі активності, результат може бути не точним "
+                 f"(пошук вийшов за рамки б'юджету)."
+                 f" Спробуй повторити запит пізніше, або вкажи більше параметрів пошуку.")
 
     return {
         "total": total,
@@ -561,7 +599,8 @@ def find_notes(user, note_id: str = None, query: str = None, offset: int = 0, **
 
     if query and not note_id:
         # отримуємо нотатки (їх id), які відповідають запиту
-        notes_id = get_notes(qs, query)
+        res = get_notes(qs, query)
+        notes_id, all_notes_embedded = res["notes"], res["all_notes_embedded"]
         page = qs.filter(id__in=notes_id)
         total = page.count()
 
@@ -590,6 +629,11 @@ def find_notes(user, note_id: str = None, query: str = None, offset: int = 0, **
         )
     else:
         info = f"Показано записи {offset + 1}-{offset + returned} із {total}: це всі результати."
+
+    if query and not note_id and not all_notes_embedded:
+        info += (f" Для пошуку за запитом були враховані не всі нотатки, результат може бути не точним "
+                 f"(пошук вийшов за рамки б'юджету)."
+                 f" Спробуй повторити запит пізніше, або вкажи більше параметрів пошуку.")
 
     return {
         "total": total,

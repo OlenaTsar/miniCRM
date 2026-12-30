@@ -67,7 +67,6 @@ def get_response_text(res) -> str:
 
 
 def send_message(messages_history, system_text=None):
-    logger.info(f'User: {messages_history[-1]["content"]}')
     client = anthropic.Anthropic(timeout=30.0, max_retries=2)
 
     try:
@@ -129,22 +128,30 @@ def summary_history(messages: list[dict]):
     """
     starts = [i for i, m in enumerate(messages)
               if m["role"] == "user" and isinstance(m["content"], str)]
+
+    # зберігаємо останній хід
+    last_turn_messages = messages[starts[-1]:]
+
+    # чистимо повідомлення від міркувань
+    messages = messages[:starts[-1]]
+    messages = strip_thinking(messages)
+
     if len(starts) <= AnthropicSettings.MAX_TURNS_IN_CONTEXT:
+        messages.extend(last_turn_messages)
         return {
             "messages": messages,
             "input_tokens": 0,
             "output_tokens": 0,
+            "time": 0.0,
         }
-
-    # зберігаємо останній хід
-    last_turn_messages = messages[starts[-1]:]
-    messages = messages[:starts[-1]]
-    messages = strip_thinking(messages)
 
     messages.append({"role": "user", "content": "Зроби підсумок усіх попередніх повідомлень"})
 
-    logger.info("Summary history")
+    summary_start = time.monotonic()
+
     response = send_message(messages, AnthropicSettings.SUMMARY_HISTORY_SYSTEM)
+
+    summary_time = time.monotonic() - summary_start
 
     if not response:
         logger.error("Summary history: error")
@@ -178,6 +185,7 @@ def summary_history(messages: list[dict]):
         "messages": res_messages,
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
+        "time": summary_time,
     }
 
 
@@ -191,12 +199,13 @@ def run_agent(user, message: str, history: list[dict] | None = None) -> dict | N
     if not isinstance(message, str):
         raise TypeError(f"run_agent: message must be str. got {type(message)}")
 
-    # працюємо з копією: якщо хід не вдасться, збережена історія лишається чистою
+    logger.info(f'User: {message}')
+
     messages_history = list(history or [])
     messages_history.append({"role": "user", "content": message})
 
     total_input_tokens = total_output_tokens = 0
-    total_cost = 0.0
+    total_time = 0.0
 
     summary_res = summary_history(messages_history)
     if not summary_res:
@@ -204,16 +213,28 @@ def run_agent(user, message: str, history: list[dict] | None = None) -> dict | N
 
     total_input_tokens += summary_res["input_tokens"]
     total_output_tokens += summary_res["output_tokens"]
+    total_cost = (total_input_tokens * AnthropicSettings.PRICE_IN +
+                  total_output_tokens * AnthropicSettings.PRICE_OUT) / 1_000_000
+    total_time += summary_res["time"]
+
+    if total_cost > BudgetAnthropic.max_cost_usd:
+        logger.warning("Budget: exceeded max_cost_usd")
+        return
+    if total_time > BudgetAnthropic.max_seconds:
+        logger.warning("Budget: timeout")
+        return None
+
     messages_history = summary_res["messages"]
 
-    time_started = time.monotonic()
-
     for i in range(BudgetAnthropic.max_steps):
-        if time.monotonic() - time_started > BudgetAnthropic.max_seconds:
-            logger.warning("Budget: timeout")
-            return None
+        time_started = time.monotonic()
 
         response = send_message(messages_history)
+
+        total_time += time.monotonic() - time_started
+        if total_time > BudgetAnthropic.max_seconds:
+            logger.warning("Budget: timeout")
+            return None
 
         if not response:
             # якщо виникла помилка при запиті
@@ -252,30 +273,38 @@ def run_agent(user, message: str, history: list[dict] | None = None) -> dict | N
 
         # викликаємо інструменти та записуємо результат
         results = []
-        for block in response.content:
-            if block.type == "tool_use":
-                try:
-                    output = execute_tool(user, block.name, block.input)
-                except (TypeError, ValueError) as e:
-                    logger.error(f"tool {block.name} with {block.input} ERROR: {e}")
-                    results.append({
-                        "type": "tool_result",
-                        "tool_use_id": block.id,
-                        "content": f"ERROR: {e}",
-                        "is_error": True,
-                    })
-                    continue
-                except Exception as e:
-                    # якщо виникла помилка, яка не пов'язана з валідацією аргументів -
-                    # немає сенсу робити наступні запити
-                    logger.error(f"tool {block.name} with {block.input} ERROR: {e}")
-                    return
+        tool_blocks = [b for b in response.content if b.type == "tool_use"]
+        for idx, block in enumerate(tool_blocks):
+            if idx > AnthropicSettings.MAX_TOOL_CALLS_PER_RESPONSE:
                 results.append({
                     "type": "tool_result",
                     "tool_use_id": block.id,
-                    "content": json.dumps(output, ensure_ascii=False),
+                    "content": "Ліміт викликів за один крок перевищено. Повтори запит пізніше або звузь його.",
+                    "is_error": True,
                 })
-                logger.info(f"Toll {block.name} result: {output}")
+                continue
+            try:
+                output = execute_tool(user, block.name, block.input)
+            except (TypeError, ValueError) as e:
+                logger.error(f"tool {block.name} with {block.input} ERROR: {e}")
+                results.append({
+                    "type": "tool_result",
+                    "tool_use_id": block.id,
+                    "content": f"ERROR: {e}",
+                    "is_error": True,
+                })
+                continue
+            except Exception as e:
+                # якщо виникла помилка, яка не пов'язана з валідацією аргументів -
+                # немає сенсу робити наступні запити
+                logger.error(f"tool {block.name} with {block.input} ERROR: {e}")
+                return
+            results.append({
+                "type": "tool_result",
+                "tool_use_id": block.id,
+                "content": json.dumps(output, ensure_ascii=False),
+            })
+            logger.info(f"Toll {block.name} result: {output}")
 
         messages_history.append({"role": "user", "content": results})
 

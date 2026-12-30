@@ -48,7 +48,7 @@ An in-app assistant that helps users search, analyze, create and delete CRM data
    - validation of model responses
 
 2. **Structured output and tool calling**
-   - Pydantic models for responses, with JSON Schema generated via `model_json_schema()`
+   - Pydantic models for responses
    - `tool_use` → `tool_result` loop, `tool_choice`, `is_error` handling
    - iteration limit for the loop
    - tools split into read-only and mutating
@@ -58,6 +58,18 @@ An in-app assistant that helps users search, analyze, create and delete CRM data
    - Voyage AI embeddings
    - text chunking
    - vector search with PostgreSQL + pgvector
+   - caching of query embeddings
+
+**Why RAG? Cost savings**
+
+RAG reduces the cost of model requests.
+
+Example user request: *"find the deal with the car company"*
+
+- **Without RAG:** the model goes through all deals until it finds the right one. With a large number of deals, such requests become expensive.
+- **With RAG:** the model calls a search tool once, passing the query ("car company"). The tool returns one or several deals that mention the car company, so the cost stays minimal.
+
+On subsequent requests, the deal vectors are already cached, so Voyage AI is only used to embed the query itself.
 
 4. **Agent loop**
    - budget-limited agent loop
@@ -65,6 +77,8 @@ An in-app assistant that helps users search, analyze, create and delete CRM data
 
 5. **Conversation with memory**
    - only the last 8 turns are sent to the model
+   - the earlier message history is summarized, so the model receives a short summary instead of the full history, which reduces cost
+   - thinking blocks are stripped from all previous turns, which cuts the amount of information sent to the model and further reduces cost
    - full conversation history is stored in the database
 
 ### Archive
